@@ -69,10 +69,13 @@ Semgrep must be on PATH. If it does not install on Windows, run the tool under W
 ## Use
 
 ```bash
-python -m patchsentinel.cli <repo> <fix-commit> --branches release/1.x --no-llm
+python -m patchsentinel.cli <repo> <fix-commit> --branches release/1.x --no-llm   # writes reports/<repo>_<commit>_<time>/
 python -m patchsentinel.cli <repo> <fix-commit> --rule my_rule.yml     # verify your own rule
 streamlit run app.py                                                    # dashboard (not yet run end to end)
 ```
+
+Each run writes a new folder `reports/<repo>_<commit>_<date-time>/` with `report.json`, `report.md`,
+`rule.yml` and `findings.csv`. Earlier reports are never overwritten. Use `--out DIR` to change `reports`.
 
 Demo repositories with deliberately incomplete fixes:
 
@@ -84,7 +87,7 @@ python -m patchsentinel.cli /tmp/filehub HEAD --branches release/1.x --no-llm
 ## Tests
 
 ```bash
-python -m pytest tests -q           # 70 tests, about 2 minutes (most of it is Semgrep)
+python -m pytest tests -q           # 72 tests, about 2 minutes (most of it is Semgrep)
 ```
 
 | File | Covers |

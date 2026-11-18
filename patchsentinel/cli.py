@@ -1,9 +1,9 @@
 import argparse
-import json
 import sys
 
 from .gitutil import GitError
 from .rulegen import SemgrepError
+from .reportfiles import write_report
 from .scan import audit
 
 
@@ -14,7 +14,7 @@ def main():
     ap.add_argument("--branches", nargs="*", default=[], help="other branches to check, e.g. release/1.x")
     ap.add_argument("--rule", help="use a hand-written Semgrep rule file instead of the LLM")
     ap.add_argument("--no-llm", action="store_true", help="rule-based tier only (offline)")
-    ap.add_argument("--out", default="report.json")
+    ap.add_argument("--out", default="reports", help="folder that holds one sub-folder per analysis")
     a = ap.parse_args()
 
     rule = open(a.rule).read() if a.rule else None
@@ -22,8 +22,7 @@ def main():
         report = audit(a.repo, a.commit, a.branches, rule_yaml=rule, use_llm=not a.no_llm)
     except (GitError, SemgrepError) as e:
         sys.exit(f"Error: {e}")
-    with open(a.out, "w") as f:
-        json.dump(report, f, indent=2)
+    folder = write_report(report, a.repo, a.out)
 
     print(f"Verdict: {report['verdict']}")
     print(f"Fix commit: {report['commit'][:7]}")
@@ -42,7 +41,7 @@ def main():
         print(f"  [{tag}] {x['ref']} {where}  {x['code']}{note}  [{x['near']}]")
     for w in report["warnings"]:
         print(f"  Warning: {w}")
-    print(f"Report written to {a.out}")
+    print(f"Report folder: {folder}  (report.json, report.md, rule.yml, findings.csv)")
 
 
 if __name__ == "__main__":

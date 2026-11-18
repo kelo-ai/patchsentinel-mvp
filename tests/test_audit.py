@@ -356,3 +356,28 @@ def test_findings_in_the_fixed_class_are_ranked_first(make_repo):
         (2, "Cache.drop", "same file", "application code"),
         (3, "V.get", "same package", "application code"),
         (4, "D.show", "elsewhere", "example or script code")]
+
+
+# ---------- one folder per analysis ----------
+
+def test_every_analysis_gets_its_own_report_folder(make_repo, tmp_path):
+    import csv, json
+    from patchsentinel.reportfiles import write_report
+    before = FLASK + VIEW.format("download") + VIEW.format("preview")
+    repo = make_repo(before, FLASK + SAFE_IMPORT + FIXED_VIEW.format("download") + VIEW.format("preview"))
+    rep = run(repo)
+    a, b = write_report(rep, repo, str(tmp_path / "reports")), write_report(rep, repo, str(tmp_path / "reports"))
+    assert a != b and a.exists() and b.exists()                       # a rerun never overwrites
+    assert sorted(p.name for p in a.iterdir()) == ["findings.csv", "report.json", "report.md", "rule.yml"]
+    assert a.name.startswith("repo1_" + rep["commit"][:7] + "_")
+    assert json.loads((a / "report.json").read_text())["verdict"] == rep["verdict"]
+    assert rep["verdict"] in (a / "report.md").read_text()
+    rows = list(csv.DictReader(open(a / "findings.csv")))
+    assert [r["function"] for r in rows] == ["preview_file"]
+
+
+def test_unverified_analysis_has_no_rule_file(make_repo, tmp_path):
+    from patchsentinel.reportfiles import write_report
+    repo = make_repo("def f(x):\n    return x\n", "def f(x):\n    return x + 1\n")
+    folder = write_report(run(repo), repo, str(tmp_path))
+    assert not (folder / "rule.yml").exists() and (folder / "report.md").exists()
