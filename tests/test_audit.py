@@ -201,12 +201,12 @@ def test_branch_that_already_has_the_fix_is_marked(make_repo):
 
 def test_commit_without_python_changes(make_repo):
     r = run(make_repo({"app.py": "x = 1\n", "README.md": "a\n"}, {"README.md": "b\n"}))
-    assert r["verdict"].startswith("Unverified") and "no Python file" in r["reason"]
+    assert r["verdict"].startswith("Out of scope") and "no Python file" in r["reason"]
 
 
 def test_python2_code_is_explained(make_repo):
     r = run(make_repo('def f(x):\n    print "a", x\n', 'def f(x):\n    print "b", x\n'))
-    assert r["verdict"].startswith("Unverified") and "Python 3" in r["reason"]
+    assert r["verdict"].startswith("Out of scope") and "Python 3" in r["reason"]
 
 
 def test_module_level_change_is_explained(make_repo):
@@ -368,7 +368,8 @@ def test_every_analysis_gets_its_own_report_folder(make_repo, tmp_path):
     rep = run(repo)
     a, b = write_report(rep, repo, str(tmp_path / "reports")), write_report(rep, repo, str(tmp_path / "reports"))
     assert a != b and a.exists() and b.exists()                       # a rerun never overwrites
-    assert sorted(p.name for p in a.iterdir()) == ["findings.csv", "report.json", "report.md", "rule.yml"]
+    assert sorted(p.name for p in a.iterdir()) == ["findings.csv", "report.html", "report.json", "report.md",
+                                                      "results.sarif", "rule.yml"]
     assert a.name.startswith("repo1_" + rep["commit"][:7] + "_")
     assert json.loads((a / "report.json").read_text())["verdict"] == rep["verdict"]
     assert rep["verdict"] in (a / "report.md").read_text()

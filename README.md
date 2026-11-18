@@ -87,13 +87,14 @@ python -m patchsentinel.cli /tmp/filehub HEAD --branches release/1.x --no-llm
 ## Tests
 
 ```bash
-python -m pytest tests -q           # 72 tests, about 2 minutes (most of it is Semgrep)
+python -m pytest tests -q           # 96 tests, 17 skipped (stories not built), 4 expected failures (partly built), about 2 minutes (most of it is Semgrep)
 ```
 
 | File | Covers |
 | --- | --- |
 | `tests/test_static_analysis.py` | reading Python code, recognising fix shapes, rule building (no Semgrep) |
 | `tests/test_verification.py` | each verification check, the mutation, scanning test and vendor folders |
+| `tests/test_user_stories.py` | one acceptance test per user story of Chapter 3; see `TRACEABILITY.md` |
 | `tests/test_audit.py` | whole pipeline on generated Git repositories: four weakness types, Flask, FastAPI and Django inputs, branches, error cases |
 
 ## Known limits

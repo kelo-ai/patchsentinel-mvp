@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from . import gitutil, llm, pycode, templates
+from . import gitutil, llm, privacy, pycode, templates
 
 SYSTEM = """You are a security engineer. You receive a Python security fix (a git diff).
 1. Describe what the fix protects as a fix specification.
@@ -298,9 +298,12 @@ def synthesize(repo: str, commit: str, rule_yaml: str | None = None,
             result["reason"] = "the fix does not match any known fix shape"
 
         if not done and use_llm and llm_available():         # Tier 2: LLM fallback
-            diff, feedback = gitutil.commit_diff(repo, sha), ""
+            diff, redactions = privacy.redact(gitutil.commit_diff(repo, sha))
+            feedback = ""
             for _ in range(max_llm_tries):
-                reply = llm.parse_json(llm.ask(SYSTEM, f"Fix diff:\n{diff}\n{feedback}"))
+                prompt = f"Fix diff:\n{diff}\n{feedback}"
+                privacy.log_llm_call(sha, llm.BACKEND, llm.MODEL, len(prompt), redactions)
+                reply = llm.parse_json(llm.ask(SYSTEM, prompt))
                 if attempt(reply["rule_yaml"], "llm", reply.get("spec", {})):
                     break
                 last = result["_last"]
