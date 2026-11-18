@@ -1,0 +1,266 @@
+[
+ {
+  "repo": "Flask-AppBuilder",
+  "sha": "0379d552fa3a4d7cd63592d5738af9a4eabf4cb6",
+  "date": "2017-07-12",
+  "subject": "#544 fix for possible sql injection on order by clauses",
+  "py_files": 3,
+  "files": 3
+ },
+ {
+  "repo": "Flask-AppBuilder",
+  "sha": "2158db051408e0d66210a99b17c121be008e20b6",
+  "date": "2017-07-12",
+  "subject": "#544 prevent possible sql injection on order by args",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "8e3348197db867c30a32d13984f0bd0d664be413",
+  "date": "2026-06-11",
+  "subject": "fix(api): fix new iteration of CVE-2025-48067",
+  "py_files": 6,
+  "files": 9
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "230cb08a4d7bb4166385a8b5bf3a83b79f1e127b",
+  "date": "2025-05-21",
+  "subject": "fix: throw away form fields w/ internal suffixes on upload",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "c8b4578216114b590c5adf1764262d563f5db188",
+  "date": "2025-03-31",
+  "subject": "fix: fix a redirect path traversal bug",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "fd572039335885b4c69df96d7420da4348c6bd34",
+  "date": "2024-01-24",
+  "subject": "\ud83d\udd12\ufe0f Further protect user management with reauthentication",
+  "py_files": 6,
+  "files": 12
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "b4d0ed30ab66878412066e21ef1f0c23fcecf5a8",
+  "date": "2022-10-05",
+  "subject": "\ud83d\udc1b backup: fix file validation",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "0de0e4ea9bd5fec2abea17f9dc86b6c3700d9ef0",
+  "date": "2017-11-24",
+  "subject": "Handling of non gcode SD file transfers",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "calibre-web",
+  "sha": "b5da0df42ad9b4f7525f39e065eee35dcf838098",
+  "date": "2026-04-14",
+  "subject": "Prevent SQLI via dbpath",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "acc4533f517b9b2fd16b96544d0ed96d2f4f0dc3",
+  "date": "2026-08-20",
+  "subject": "Security - GHSA-mh42-m7cg-49fr - Authenticated path traversal to arbitrary file write via ",
+  "py_files": 4,
+  "files": 4
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "31a760c2147e3e73a403baf6d7de34dc50429c85",
+  "date": "2026-04-04",
+  "subject": "CVE-2026-35490 - Authentication Bypass via Decorator Ordering",
+  "py_files": 4,
+  "files": 4
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "dadc804567a51f803cd6715f7885c11a247915f6",
+  "date": "2026-03-26",
+  "subject": "Security: XPath json-doc() Arbitrary File Read Bypass ( Similar fix as CVE-2026-29039 )",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "65517a9c74a0cbe1a4661314470b28131ef5557f",
+  "date": "2026-03-26",
+  "subject": "CVE-2026-33981 - Environment Variable Disclosure via jq env Builtin in Include Filters",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "ec7d56f85d1e9690fca7cb4711c1fb20dffec780",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29038 - Reflected XSS in RSS Tag Error Response",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "417d57e5749441e4be9acc4010369bded805d66f",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29039 - XPath - Arbitrary File Read via unparsed-text()",
+  "py_files": 3,
+  "files": 3
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "1d7d812eb0faab37042246e2fbce04f29bb1b3aa",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29065 - fix(backups): patch zip slip advisory, zip bomb, upload size limit, UUID ",
+  "py_files": 3,
+  "files": 4
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "1889a10ef6c7bbbf6c92af83104c6b2454940929",
+  "date": "2026-03-01",
+  "subject": "CVE-2026-27696 Small fix - Restricted hostnames can still be added but are only checked at",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "gradio",
+  "sha": "56f0f8d9be57b0737b1f967fb90eed336e647212",
+  "date": "2026-10-27",
+  "subject": "Require brotli>=1.2.1 (CVE-2026-111497) (#14015)",
+  "py_files": 3,
+  "files": 7
+ },
+ {
+  "repo": "gradio",
+  "sha": "29aa48fe8cf6fb328f97def3426489e9a137cf73",
+  "date": "2026-09-18",
+  "subject": "Fix deep links on Windows (#13868)",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "gradio",
+  "sha": "ca665253e4ee3091797463c6ba67c15c83783a6a",
+  "date": "2026-05-31",
+  "subject": "fix: open-redirect bypass in oauth._redirect_to_target (4+ leading slashes) (#13438)",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "gradio",
+  "sha": "e65d2e183b17c2ef4e08440821f634d8b7a4e339",
+  "date": "2026-05-31",
+  "subject": "fix: path traversal in gr.FileExplorer.preprocess (GHSA-qqr5-x4m8-g4gq) (#13437)",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "gradio",
+  "sha": "ad6ac110ff223e904c357100a3231254235c1f23",
+  "date": "2024-03-26",
+  "subject": "Bugfix: `..` in filename throwing error while loading in output. (#7795)",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "gradio",
+  "sha": "ea5bef27255847382172c5819a09f01ff1edfb8b",
+  "date": "2023-06-20",
+  "subject": "Improve make_waveform (#4570)",
+  "py_files": 3,
+  "files": 4
+ },
+ {
+  "repo": "gradio",
+  "sha": "b9c693f26d2e32c16b40f3d6d34f41528cc4a48b",
+  "date": "2023-06-10",
+  "subject": "gr.Number() max/min limit (#3991)",
+  "py_files": 5,
+  "files": 10
+ },
+ {
+  "repo": "gradio",
+  "sha": "0caef4805016966f74a750f2761fdee4d01d02c5",
+  "date": "2023-05-31",
+  "subject": "Prevent path traversal in `/file` routes (#4370)",
+  "py_files": 3,
+  "files": 4
+ },
+ {
+  "repo": "mlflow",
+  "sha": "d64cc8b673f71d29d93a7845fc179946ad56a881",
+  "date": "2026-10-29",
+  "subject": "Fix FileStore trace path traversal (CVE-2026-53995) (#26842)",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "407452b38aeb332a0e2a1152da93e53a4f2c94c0",
+  "date": "2026-06-01",
+  "subject": "Reject path traversal in project zip extraction (#23713)",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "520a21ba71ad950b7b740b07e62933772fe71add",
+  "date": "2026-03-23",
+  "subject": "Fix tar path traversal vulnerability in `extract_archive_to_dir` (#21824)",
+  "py_files": 3,
+  "files": 3
+ },
+ {
+  "repo": "mlflow",
+  "sha": "6e801f4259d96804c73107315b24cef0f6aa115a",
+  "date": "2026-02-17",
+  "subject": "Fix arbitrary file read via prompt tag validation bypass in Model Registry (#20833)",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "202fac4c83ccc8544c087c142b80196d0e60695c",
+  "date": "2026-01-05",
+  "subject": "Fix Command Injection in model serving (#19738)",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "mlflow",
+  "sha": "361b6f620adf98385c6721e384fb5ef9a30bb05e",
+  "date": "2025-12-24",
+  "subject": "fix(security): prevent command injection via malicious model artifacts (#19583)",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "3ce5cf5726c3d613c43cc6c3378523b3d4f6ae1d",
+  "date": "2025-12-19",
+  "subject": "Fix SQL injection vulnerability in UC function execution (#19381)",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "5bf2ec2bd4222a18d78631183ac7f6b752afe8a4",
+  "date": "2025-12-10",
+  "subject": "Fix artifact path traversal vector (#19260)",
+  "py_files": 2,
+  "files": 2
+ }
+]
