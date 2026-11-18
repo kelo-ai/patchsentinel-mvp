@@ -1,0 +1,13 @@
+rules:
+- id: cwe22-user-input-to-send-file
+  mode: taint
+  languages: [python]
+  severity: ERROR
+  message: User input reaches send_file() without a safe_join() guard (path traversal, CWE-22)
+  pattern-sources:
+    - pattern: flask.request.args.get(...)
+    - pattern: flask.request.args[...]
+  pattern-sanitizers:
+    - pattern: werkzeug.utils.safe_join(...)
+  pattern-sinks:
+    - pattern: flask.send_file($PATH, ...)

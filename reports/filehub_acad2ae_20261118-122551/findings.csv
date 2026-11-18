@@ -1,0 +1,2 @@
+rank,type,ref,path,line,function,near,kind,confidence,code
+1,Missed site,acad2ae,app.py,20,preview_file,same file,application code,high,"return send_file(path, mimetype=""text/plain"")"

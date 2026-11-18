@@ -70,7 +70,7 @@ and ignores hits inside the guard's own new helper. Still no LLM and no ML.
 | No fix shape recognised | 15 | 17 |
 | Tool crashed | 0 | 0 |
 
-All 7 verified rules are "review" confidence. None of the findings was checked by hand.
+All 7 verified rules are "review" confidence. Findings of two of them (Flask-AppBuilder, mlflow) were checked by hand, see the end of this file. The other findings were not.
 
 | Fix | Guard read from the fix | Findings | Nearest |
 | --- | --- | --- | --- |
@@ -85,9 +85,43 @@ All 7 verified rules are "review" confidence. None of the findings was checked b
 ## Reading these numbers honestly
 
 1. 7 of 33 means a rule passed the checks. It does not mean 7 incomplete fixes were found.
-2. The Flask-AppBuilder and mlflow findings look like the same kind of code as the fix and are the first ones worth checking by hand.
+2. The Flask-AppBuilder and mlflow findings looked like the same kind of code as the fix, so they were checked first by hand (below). Neither turned out to be a vulnerability.
 3. The 299 findings of acc4533f are noise: `open` and `os.path.isfile` are called everywhere. A rule like this needs a limit or a better filter before it is useful.
 4. Two commits moved from "still fires" to "no shape" or "does not fire before": the stricter choice of dangerous calls leaves them with no rule. Unverified is the correct answer there.
 5. 17 commits still have no recognised shape. Several are outside the weakness types (XSS, authentication, dependency bump).
 
 Results: `results_2026-11-16_v2.json`.
+
+---
+
+# Hand-checked cases (18 Nov 2026)
+
+Each finding was read in the code and traced from the web request where possible. Where a test could be run safely on a local throwaway setup, it was run. Nothing was run against anyone else's system. Two cases out of 33 are not an accuracy figure.
+
+## Case 1: Flask-AppBuilder 0379d552
+
+Fix (2017): `order_by` in the SQLAlchemy interface changed from raw text to a column object looked up with `self._get_attr()`.
+
+| Finding | Hand check | Outcome |
+| --- | --- | --- |
+| generic/interface.py (line 31 on master 4f9c01e6) | Same raw-text pattern the fix removed, still present on master. The column name comes from the URL (`_oc_<View>=...`) and is not validated in `urltools.py`, `baseviews.py` `_list` or `_get_list_widget`. Tested with a throwaway SQLite database on SQLAlchemy 1.4.54 and 2.1.9 (Flask-AppBuilder supports >=1.4, <3): every string, including a harmless one, raises CompileError. | Not exploitable. Missing defence only. |
+| mongoengine/interface.py:55, 57 | `getattr(self.obj, order_column)` runs first and raises on an unknown field. MongoEngine ordering string, not SQL. | Probably not exploitable |
+
+SQLAlchemy versions between 1.4.54 and 2.1.9 were not run. `GenericInterface` is not used inside the library itself.
+
+## Case 2: mlflow 520a21ba
+
+Fix (Mar 2026): `tar.extractall` replaced by `_safe_extractall` (checks each archive member stays inside the destination).
+
+| Finding | Hand check | Outcome |
+| --- | --- | --- |
+| tests/utils/test_file_utils.py:85 | A test extracts an archive it created itself | Safe |
+| dev/generate_protos.py:231 | A developer script extracts the official protoc release zip downloaded from GitHub | Safe |
+| mlflow/projects/utils.py:180 (`_unzip_repo`) | The zip can come from a user-supplied project URI. Tested a zip with `..` members on Python 3.13: `zipfile.extractall` kept every member inside the destination. Older Python versions were not run. | Not exploitable |
+
+## What the two cases show
+
+1. The tool found real, unprotected copies of the pattern each fix removed (7 findings in total).
+2. None of the 6 findings that were fully checked was a vulnerability. Library behaviour (SQLAlchemy and Python's zipfile) made them safe, and the rule cannot see that.
+3. This is why parameter-flow rules report "review" and not "Fix incomplete". The tool narrows the search to a few lines. A person decides.
+4. To show a true positive, a commit where the first fix was known to be incomplete is needed (for example a CVE that needed a second patch). None has been run yet.

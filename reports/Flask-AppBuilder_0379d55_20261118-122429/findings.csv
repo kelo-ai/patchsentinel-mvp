@@ -1,0 +1,4 @@
+rank,type,ref,path,line,function,near,kind,confidence,code
+1,Missed site,0379d55,flask_appbuilder/models/mongoengine/interface.py,55,MongoEngineInterface.query,same file,application code,review,objs = objs.order_by('-{0}'.format(order_column))
+2,Missed site,0379d55,flask_appbuilder/models/mongoengine/interface.py,57,MongoEngineInterface.query,same file,application code,review,objs = objs.order_by('+{0}'.format(order_column))
+3,Missed site,0379d55,flask_appbuilder/models/generic/interface.py,28,GenericInterface.query,same package,application code,review,query = query.order_by(order_column + ' ' + order_direction)

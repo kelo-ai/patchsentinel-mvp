@@ -1,0 +1,47 @@
+rules:
+- id: ps-guard-get_attr-param
+  mode: taint
+  languages:
+  - python
+  severity: WARNING
+  message: A value reaches query.order_by() without passing through self._get_attr(), the check this project's fix added
+  pattern-sources:
+  - patterns:
+    - pattern-inside: "def $FUNC(..., $PARAM, ...):\n    ...\n"
+    - focus-metavariable: $PARAM
+    - metavariable-regex:
+        metavariable: $PARAM
+        regex: ^(?!(self|cls)$).*
+  - pattern: flask.request.$ATTR.get(...)
+  - pattern: flask.request.$ATTR[...]
+  - pattern: flask.request.get_json(...)
+  - pattern: flask.request.get_data(...)
+  - pattern: flask.request.data
+  - pattern: flask.request.json
+  - pattern: request.$ATTR.get(...)
+  - pattern: request.$ATTR[...]
+  - pattern: request.get_json(...)
+  - pattern: request.data
+  - pattern: request.json
+  - pattern: request.body
+  - pattern: $REQ.GET.get(...)
+  - pattern: $REQ.POST.get(...)
+  - pattern: $REQ.GET[...]
+  - pattern: $REQ.POST[...]
+  - patterns:
+    - pattern-inside: "@$APP.$METHOD(...)\ndef $FUNC(..., $PARAM, ...):\n    ...\n"
+    - metavariable-regex:
+        metavariable: $METHOD
+        regex: ^(route|get|post|put|delete|patch)$
+    - focus-metavariable: $PARAM
+  pattern-sanitizers:
+  - patterns:
+    - pattern: $SELF._get_attr(..., $X, ...)
+    - focus-metavariable: $X
+    by-side-effect: true
+  pattern-sinks:
+  - patterns:
+    - pattern-either:
+      - pattern: $R.order_by(..., $ARG, ...)
+      - pattern: $R.order_by(..., $KW=$ARG, ...)
+    - focus-metavariable: $ARG
