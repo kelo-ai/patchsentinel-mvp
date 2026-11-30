@@ -1,0 +1,3630 @@
+[
+ {
+  "repo": "Flask-AppBuilder",
+  "sha": "0379d552fa3a4d7cd63592d5738af9a4eabf4cb6",
+  "date": "2017-07-12",
+  "subject": "#544 fix for possible sql injection on order by clauses",
+  "py_files": 3,
+  "files": 3,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-get_attr-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "flask_appbuilder/models/mongoengine/interface.py",
+    "line": 55,
+    "function": "MongoEngineInterface.query",
+    "kind": "application code",
+    "near": "same file",
+    "code": "objs = objs.order_by('-{0}'.format(order_column))"
+   },
+   {
+    "rank": 2,
+    "path": "flask_appbuilder/models/mongoengine/interface.py",
+    "line": 57,
+    "function": "MongoEngineInterface.query",
+    "kind": "application code",
+    "near": "same file",
+    "code": "objs = objs.order_by('+{0}'.format(order_column))"
+   },
+   {
+    "rank": 3,
+    "path": "flask_appbuilder/models/generic/interface.py",
+    "line": 28,
+    "function": "GenericInterface.query",
+    "kind": "application code",
+    "near": "same package",
+    "code": "query = query.order_by(order_column + ' ' + order_direction)"
+   }
+  ],
+  "guard": {
+   "guard_call": "self._get_attr",
+   "guard_sinks": [
+    "query.order_by"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-get_attr-param",
+  "warnings": 0,
+  "seconds": 8.0
+ },
+ {
+  "repo": "Flask-AppBuilder",
+  "sha": "2158db051408e0d66210a99b17c121be008e20b6",
+  "date": "2017-07-12",
+  "subject": "#544 prevent possible sql injection on order by args",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "8e3348197db867c30a32d13984f0bd0d664be413",
+  "date": "2026-06-11",
+  "subject": "fix(api): fix new iteration of CVE-2025-48067",
+  "py_files": 6,
+  "files": 9,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 12,
+  "tried": [],
+  "seconds": 0.4
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "230cb08a4d7bb4166385a8b5bf3a83b79f1e127b",
+  "date": "2025-05-21",
+  "subject": "fix: throw away form fields w/ internal suffixes on upload",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "c8b4578216114b590c5adf1764262d563f5db188",
+  "date": "2025-03-31",
+  "subject": "fix: fix a redirect path traversal bug",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-startswith-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 2.1
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "fd572039335885b4c69df96d7420da4348c6bd34",
+  "date": "2024-01-24",
+  "subject": "\ud83d\udd12\ufe0f Further protect user management with reauthentication",
+  "py_files": 6,
+  "files": 12,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at src/octoprint/server/api/access.py:370",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 17,
+  "tried": [
+   [
+    "ps-guard-to_api_credentials_seen-param",
+    "the rule still flags the fixed code at src/octoprint/server/api/access.py:370"
+   ],
+   [
+    "ps-guard-to_api_credentials_seen-param",
+    "the rule still flags the fixed code at src/octoprint/server/api/access.py:370"
+   ]
+  ],
+  "seconds": 8.0
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "b4d0ed30ab66878412066e21ef1f0c23fcecf5a8",
+  "date": "2022-10-05",
+  "subject": "\ud83d\udc1b backup: fix file validation",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-valid_backup-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 2.4
+ },
+ {
+  "repo": "OctoPrint",
+  "sha": "0de0e4ea9bd5fec2abea17f9dc86b6c3700d9ef0",
+  "date": "2017-11-24",
+  "subject": "Handling of non gcode SD file transfers",
+  "py_files": 2,
+  "files": 2,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 3,
+  "tried": [
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks-param",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-guard-basename-param",
+    ""
+   ]
+  ],
+  "findings": [],
+  "guard": {
+   "guard_call": "os.path.basename",
+   "guard_sinks": [
+    "self._comm.startFileTransfer"
+   ],
+   "other_checks": [
+    "valid_file_type"
+   ],
+   "trusted_params": [
+    "absolutePath"
+   ]
+  },
+  "rule_id": "ps-guard-basename-param",
+  "warnings": 0,
+  "seconds": 25.5
+ },
+ {
+  "repo": "calibre-web",
+  "sha": "b5da0df42ad9b4f7525f39e065eee35dcf838098",
+  "date": "2026-04-14",
+  "subject": "Prevent SQLI via dbpath",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "acc4533f517b9b2fd16b96544d0ed96d2f4f0dc3",
+  "date": "2026-08-20",
+  "subject": "Security - GHSA-mh42-m7cg-49fr - Authenticated path traversal to arbitrary file write via ",
+  "py_files": 4,
+  "files": 4,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 4,
+  "tried": [
+   [
+    "ps-guard-fullmatch-param",
+    "the rule still flags the fixed code at changedetectionio/processors/__init__.py:474"
+   ],
+   [
+    "ps-guard-resolve_watch_config_path-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 77,
+    "function": "ChangeDetectionStore.save_version_copy_json_db",
+    "kind": "application code",
+    "near": "same class",
+    "code": "if not os.path.isfile(db_path_version_backup) and os.path.isfile(db_path):"
+   },
+   {
+    "rank": 2,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 96,
+    "function": "ChangeDetectionStore._load_settings",
+    "kind": "application code",
+    "near": "same class",
+    "code": "with open(changedetection_json, 'rb') as f:"
+   },
+   {
+    "rank": 3,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 99,
+    "function": "ChangeDetectionStore._load_settings",
+    "kind": "application code",
+    "near": "same class",
+    "code": "with open(changedetection_json, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 4,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 890,
+    "function": "ChangeDetectionStore._watch_resource_exists",
+    "kind": "application code",
+    "near": "same class",
+    "code": "return path.isfile(resource_path)"
+   },
+   {
+    "rank": 5,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 998,
+    "function": "ChangeDetectionStore.get_all_headers_in_textfile_for_watch",
+    "kind": "application code",
+    "near": "same class",
+    "code": "if os.path.isfile(filepath):"
+   },
+   {
+    "rank": 6,
+    "path": "changedetectionio/store/__init__.py",
+    "line": 1009,
+    "function": "ChangeDetectionStore.get_all_headers_in_textfile_for_watch",
+    "kind": "application code",
+    "near": "same class",
+    "code": "if os.path.isfile(filepath):"
+   },
+   {
+    "rank": 7,
+    "path": "changedetectionio/store/file_saving_datastore.py",
+    "line": 237,
+    "function": "load_watch_from_file",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "with open(watch_json, 'rb') as f:"
+   },
+   {
+    "rank": 8,
+    "path": "changedetectionio/store/file_saving_datastore.py",
+    "line": 240,
+    "function": "load_watch_from_file",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "with open(watch_json, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 9,
+    "path": "changedetectionio/store/file_saving_datastore.py",
+    "line": 362,
+    "function": "load_tag_from_file",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "with open(tag_json, 'rb') as f:"
+   },
+   {
+    "rank": 10,
+    "path": "changedetectionio/store/file_saving_datastore.py",
+    "line": 365,
+    "function": "load_tag_from_file",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "with open(tag_json, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 11,
+    "path": "changedetectionio/store/updates.py",
+    "line": 66,
+    "function": "create_backup_tarball",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "if os.path.isfile(changedetection_json):"
+   },
+   {
+    "rank": 12,
+    "path": "changedetectionio/store/updates.py",
+    "line": 72,
+    "function": "create_backup_tarball",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "if os.path.isfile(url_watches_json):"
+   },
+   {
+    "rank": 13,
+    "path": "changedetectionio/store/updates.py",
+    "line": 93,
+    "function": "create_backup_tarball",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "if os.path.isfile(watch_json):"
+   },
+   {
+    "rank": 14,
+    "path": "changedetectionio/store/updates.py",
+    "line": 102,
+    "function": "create_backup_tarball",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "if os.path.isfile(tag_json):"
+   },
+   {
+    "rank": 15,
+    "path": "changedetectionio/tests/unit/test_temporary_watch_seed.py",
+    "line": 44,
+    "function": "TestTemporaryWatchSeed._make_temp_snapshot",
+    "kind": "test code",
+    "near": "same folder",
+    "code": "with open(os.path.join(temp_dir, \"last-screenshot.png\"), 'wb') as f:"
+   },
+   {
+    "rank": 16,
+    "path": "changedetectionio/tests/unit/test_temporary_watch_seed.py",
+    "line": 46,
+    "function": "TestTemporaryWatchSeed._make_temp_snapshot",
+    "kind": "test code",
+    "near": "same folder",
+    "code": "with open(os.path.join(temp_dir, \"elements.deflate\"), 'wb') as f:"
+   },
+   {
+    "rank": 17,
+    "path": "changedetectionio/tests/unit/test_watch_model.py",
+    "line": 356,
+    "function": "TestHistoryPathTraversal._write_history_txt",
+    "kind": "test code",
+    "near": "same folder",
+    "code": "with open(fname, 'w', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 18,
+    "path": "changedetectionio/api/Watch.py",
+    "line": 113,
+    "function": "Watch.get",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if _restock_path and os.path.isfile(_restock_path):"
+   },
+   {
+    "rank": 19,
+    "path": "changedetectionio/api/Watch.py",
+    "line": 115,
+    "function": "Watch.get",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(_restock_path, 'r', encoding='utf-8') as _f:"
+   },
+   {
+    "rank": 20,
+    "path": "changedetectionio/blueprint/backups/__init__.py",
+    "line": 33,
+    "function": "create_backup",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(changedetection_json):"
+   },
+   {
+    "rank": 21,
+    "path": "changedetectionio/blueprint/backups/__init__.py",
+    "line": 39,
+    "function": "create_backup",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(url_watches_json):"
+   },
+   {
+    "rank": 22,
+    "path": "changedetectionio/blueprint/backups/__init__.py",
+    "line": 63,
+    "function": "create_backup",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, list_file), \"w\") as f:"
+   },
+   {
+    "rank": 23,
+    "path": "changedetectionio/blueprint/backups/__init__.py",
+    "line": 69,
+    "function": "create_backup",
+    "kind": "application code",
+    "near": "same package",
+    "code": "os.path.join(datastore_path, list_with_tags_file), \"w\""
+   },
+   {
+    "rank": 24,
+    "path": "changedetectionio/blueprint/browser_steps/__init__.py",
+    "line": 340,
+    "function": "construct_blueprint.browser_steps_fetch_screenshot_image",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if step_n and watch and os.path.isfile(os.path.join(watch.data_dir, filename)):"
+   },
+   {
+    "rank": 25,
+    "path": "changedetectionio/blueprint/ui/edit.py",
+    "line": 386,
+    "function": "construct_blueprint.watch_get_latest_html",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(html_fname, 'rb') as f:"
+   },
+   {
+    "rank": 26,
+    "path": "changedetectionio/blueprint/ui/edit.py",
+    "line": 423,
+    "function": "construct_blueprint.watch_get_data_package",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(watch_json_path):"
+   },
+   {
+    "rank": 27,
+    "path": "changedetectionio/content_fetchers/playwright.py",
+    "line": 229,
+    "function": "fetcher.screenshot_step",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(destination, 'wb') as f:"
+   },
+   {
+    "rank": 28,
+    "path": "changedetectionio/content_fetchers/playwright.py",
+    "line": 244,
+    "function": "fetcher.save_step_html",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(destination, 'w', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 29,
+    "path": "changedetectionio/favicon_utils.py",
+    "line": 25,
+    "function": "get_favicon_mime_type",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'rb') as f:"
+   },
+   {
+    "rank": 30,
+    "path": "changedetectionio/flask_app.py",
+    "line": 178,
+    "function": "init_app_secret",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(path, \"r\", encoding='utf-8') as f:"
+   },
+   {
+    "rank": 31,
+    "path": "changedetectionio/flask_app.py",
+    "line": 183,
+    "function": "init_app_secret",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(path, \"w\", encoding='utf-8') as f:"
+   },
+   {
+    "rank": 32,
+    "path": "changedetectionio/flask_app.py",
+    "line": 888,
+    "function": "changedetection_app.static_content",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(watch_directory, \"elements.deflate\")):"
+   },
+   {
+    "rank": 33,
+    "path": "changedetectionio/flask_app.py",
+    "line": 919,
+    "function": "changedetection_app.static_content",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os_check.path.isfile(plugin_file_path):"
+   },
+   {
+    "rank": 34,
+    "path": "changedetectionio/model/App.py",
+    "line": 103,
+    "function": "parse_headers_from_text_file",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 35,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 91,
+    "function": "_brotli_save",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'wb') as f:"
+   },
+   {
+    "rank": 36,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 129,
+    "function": "_brotli_save",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(fallback_path, 'wb') as f:"
+   },
+   {
+    "rank": 37,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 591,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if not filepath.endswith('.br') and os.path.isfile(f\"{filepath}.br\"):"
+   },
+   {
+    "rank": 38,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 595,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if filepath.endswith('.br') and not os.path.isfile(filepath):"
+   },
+   {
+    "rank": 39,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 596,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(filepath.replace('.br', '')):"
+   },
+   {
+    "rank": 40,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 604,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'rb') as f:"
+   },
+   {
+    "rank": 41,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 609,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'rb') as f:"
+   },
+   {
+    "rank": 42,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 613,
+    "function": "model.get_history_snapshot",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:"
+   },
+   {
+    "rank": 43,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 877,
+    "function": "model.bump_favicon",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(fname, 'wb') as f:"
+   },
+   {
+    "rank": 44,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 981,
+    "function": "model.__get_file_ctime",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(fname):"
+   },
+   {
+    "rank": 45,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 1035,
+    "function": "model.get_llm_diff_summary",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if not os.path.isfile(fname):"
+   },
+   {
+    "rank": 46,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 1038,
+    "function": "model.get_llm_diff_summary",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(fname, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 47,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 1049,
+    "function": "model.save_llm_diff_summary",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(tmp, 'w', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 48,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 1248,
+    "function": "model.get_fetched_html",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(filepath):"
+   },
+   {
+    "rank": 49,
+    "path": "changedetectionio/model/Watch.py",
+    "line": 1249,
+    "function": "model.get_fetched_html",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(filepath, 'rb') as f:"
+   },
+   {
+    "rank": 50,
+    "path": "changedetectionio/pluggy_interface.py",
+    "line": 532,
+    "function": "load_plugin_settings",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(settings_file, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 51,
+    "path": "changedetectionio/pluggy_interface.py",
+    "line": 554,
+    "function": "save_plugin_settings",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(settings_file, 'w', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 52,
+    "path": "changedetectionio/processors/image_ssim_diff/difference.py",
+    "line": 418,
+    "function": "render",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(comparison_config_path):"
+   },
+   {
+    "rank": 53,
+    "path": "changedetectionio/processors/image_ssim_diff/difference.py",
+    "line": 420,
+    "function": "render",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(comparison_config_path, 'r') as f:"
+   },
+   {
+    "rank": 54,
+    "path": "changedetectionio/processors/text_json_diff/__init__.py",
+    "line": 124,
+    "function": "prepare_filter_prevew",
+    "kind": "application code",
+    "near": "same package",
+    "code": "with open(html_fname, 'rb') as f:"
+   },
+   {
+    "rank": 55,
+    "path": "changedetectionio/worker.py",
+    "line": 780,
+    "function": "cleanup_error_artifacts",
+    "kind": "application code",
+    "near": "same package",
+    "code": "if os.path.isfile(full_path):"
+   },
+   {
+    "rank": 56,
+    "path": "changedetectionio/tests/conftest.py",
+    "line": 192,
+    "function": "cleanup",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(f):"
+   },
+   {
+    "rank": 57,
+    "path": "changedetectionio/tests/proxy_socks5/test_socks5_proxy.py",
+    "line": 18,
+    "function": "set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 58,
+    "path": "changedetectionio/tests/proxy_socks5/test_socks5_proxy_sources.py",
+    "line": 17,
+    "function": "set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 59,
+    "path": "changedetectionio/tests/restock/test_restock.py",
+    "line": 52,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 60,
+    "path": "changedetectionio/tests/restock/test_restock.py",
+    "line": 71,
+    "function": "set_back_in_stock_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 61,
+    "path": "changedetectionio/tests/restock/test_restock.py",
+    "line": 95,
+    "function": "set_price_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 62,
+    "path": "changedetectionio/tests/restock/test_restock.py",
+    "line": 243,
+    "function": "test_restock_detection",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(notification_file), \"Notification received\""
+   },
+   {
+    "rank": 63,
+    "path": "changedetectionio/tests/restock/test_restock.py",
+    "line": 252,
+    "function": "test_restock_detection",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(notification_file), \"No notification should have fired when it went OUT OF STOCK by default\""
+   },
+   {
+    "rank": 64,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 462,
+    "function": "test_check_plaintext_document_plaintext_notification_smtp",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 65,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 487,
+    "function": "test_check_plaintext_document_plaintext_notification_smtp",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 66,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 513,
+    "function": "test_check_plaintext_document_html_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 67,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 538,
+    "function": "test_check_plaintext_document_html_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 68,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 591,
+    "function": "test_check_plaintext_document_html_color_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 69,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 617,
+    "function": "test_check_plaintext_document_html_color_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 70,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 662,
+    "function": "test_check_html_document_plaintext_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 71,
+    "path": "changedetectionio/tests/smtp/test_notification_smtp.py",
+    "line": 687,
+    "function": "test_check_html_document_plaintext_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 72,
+    "path": "changedetectionio/tests/test_add_replace_remove_filter.py",
+    "line": 39,
+    "function": "set_original",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 73,
+    "path": "changedetectionio/tests/test_add_replace_remove_filter.py",
+    "line": 178,
+    "function": "test_check_add_line_contains_trigger",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\")), \"Notification fired because I can see the output file\""
+   },
+   {
+    "rank": 74,
+    "path": "changedetectionio/tests/test_add_replace_remove_filter.py",
+    "line": 179,
+    "function": "test_check_add_line_contains_trigger",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'rb') as f:"
+   },
+   {
+    "rank": 75,
+    "path": "changedetectionio/tests/test_api.py",
+    "line": 25,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 76,
+    "path": "changedetectionio/tests/test_api.py",
+    "line": 43,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 77,
+    "path": "changedetectionio/tests/test_api_security.py",
+    "line": 24,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 78,
+    "path": "changedetectionio/tests/test_automatic_follow_ldjson_price.py",
+    "line": 59,
+    "function": "set_response_with_ldjson",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 79,
+    "path": "changedetectionio/tests/test_automatic_follow_ldjson_price.py",
+    "line": 76,
+    "function": "set_response_without_ldjson",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 80,
+    "path": "changedetectionio/tests/test_automatic_follow_ldjson_price.py",
+    "line": 199,
+    "function": "test_bad_ldjson_is_correctly_ignored",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 81,
+    "path": "changedetectionio/tests/test_backend.py",
+    "line": 191,
+    "function": "test_title_scraper_html_only",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 82,
+    "path": "changedetectionio/tests/test_backend.py",
+    "line": 263,
+    "function": "test_non_text_mime_or_downloads",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 83,
+    "path": "changedetectionio/tests/test_backend.py",
+    "line": 322,
+    "function": "test_standard_text_plain",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 84,
+    "path": "changedetectionio/tests/test_backend.py",
+    "line": 370,
+    "function": "test_plaintext_even_if_xml_content",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 85,
+    "path": "changedetectionio/tests/test_backend.py",
+    "line": 399,
+    "function": "test_plaintext_even_if_xml_content_and_can_apply_filters",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 86,
+    "path": "changedetectionio/tests/test_block_while_text_present.py",
+    "line": 22,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 87,
+    "path": "changedetectionio/tests/test_block_while_text_present.py",
+    "line": 41,
+    "function": "set_modified_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 88,
+    "path": "changedetectionio/tests/test_block_while_text_present.py",
+    "line": 61,
+    "function": "set_modified_response_minus_block_text",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 89,
+    "path": "changedetectionio/tests/test_clone.py",
+    "line": 12,
+    "function": "test_clone_functionality",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 90,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 129,
+    "function": "test_multiple_watches_commit_independently.read_watch_json",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(path, 'r') as f:"
+   },
+   {
+    "rank": 91,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 182,
+    "function": "test_concurrent_watch_commits_dont_corrupt",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 92,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 349,
+    "function": "test_api_post_saves_processor_config_separately",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(processor_config_path, 'r') as f:"
+   },
+   {
+    "rank": 93,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 391,
+    "function": "test_api_put_saves_processor_config_separately",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(processor_config_path, 'r') as f:"
+   },
+   {
+    "rank": 94,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 551,
+    "function": "test_tag_delete_removes_from_watches.check_watch_tags",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 95,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 576,
+    "function": "test_watch_pause_unpause_persists",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 96,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 584,
+    "function": "test_watch_pause_unpause_persists",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 97,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 605,
+    "function": "test_watch_mute_unmute_persists",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 98,
+    "path": "changedetectionio/tests/test_commit_persistence.py",
+    "line": 613,
+    "function": "test_watch_mute_unmute_persists",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_path, 'r') as f:"
+   },
+   {
+    "rank": 99,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 21,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 100,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 34,
+    "function": "set_number_in_range_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 101,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 47,
+    "function": "set_number_out_of_range_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 102,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 210,
+    "function": "test_wordcount_conditions_plugin",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 103,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 234,
+    "function": "test_lev_conditions_plugin",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 104,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 286,
+    "function": "test_lev_conditions_plugin",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 105,
+    "path": "changedetectionio/tests/test_conditions.py",
+    "line": 315,
+    "function": "test_lev_conditions_plugin",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 106,
+    "path": "changedetectionio/tests/test_css_selector.py",
+    "line": 25,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 107,
+    "path": "changedetectionio/tests/test_css_selector.py",
+    "line": 42,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 108,
+    "path": "changedetectionio/tests/test_css_selector.py",
+    "line": 124,
+    "function": "test_check_multiple_filters",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 109,
+    "path": "changedetectionio/tests/test_css_selector.py",
+    "line": 174,
+    "function": "test_filter_is_empty_help_suggestion",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 110,
+    "path": "changedetectionio/tests/test_css_selector.py",
+    "line": 217,
+    "function": "test_filter_is_empty_help_suggestion",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 111,
+    "path": "changedetectionio/tests/test_element_removal.py",
+    "line": 40,
+    "function": "set_response_with_multiple_index",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 112,
+    "path": "changedetectionio/tests/test_element_removal.py",
+    "line": 69,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 113,
+    "path": "changedetectionio/tests/test_element_removal.py",
+    "line": 98,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 114,
+    "path": "changedetectionio/tests/test_element_removal.py",
+    "line": 267,
+    "function": "test_subtractive_selectors_applied_before_include_filters",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 115,
+    "path": "changedetectionio/tests/test_encoding.py",
+    "line": 85,
+    "function": "set_html_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 116,
+    "path": "changedetectionio/tests/test_errorhandling.py",
+    "line": 14,
+    "function": "_runner_test_http_errors",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 117,
+    "path": "changedetectionio/tests/test_errorhandling.py",
+    "line": 89,
+    "function": "test_low_level_errors_clear_correctly",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 118,
+    "path": "changedetectionio/tests/test_extract_csv.py",
+    "line": 11,
+    "function": "test_check_extract_text_from_diff",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 119,
+    "path": "changedetectionio/tests/test_extract_csv.py",
+    "line": 36,
+    "function": "test_check_extract_text_from_diff",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 120,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 24,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 121,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 43,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 122,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 65,
+    "function": "set_multiline_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 123,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 238,
+    "function": "test_extract_lines_containing",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 124,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 285,
+    "function": "test_extract_lines_containing_case_insensitive",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 125,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 332,
+    "function": "test_extract_lines_containing_multiple_terms",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 126,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 380,
+    "function": "test_extract_lines_containing_with_ignore_text",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 127,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 422,
+    "function": "test_extract_lines_containing_with_ignore_text",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 128,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 441,
+    "function": "test_extract_lines_containing_with_ignore_text",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 129,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 466,
+    "function": "test_extract_lines_containing_with_extract_text_regex",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 130,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 524,
+    "function": "test_extract_lines_containing_with_include_filters_css",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 131,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 575,
+    "function": "test_ignore_text_applied_before_extract_text_regex",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 132,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 606,
+    "function": "test_ignore_text_applied_before_extract_text_regex",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 133,
+    "path": "changedetectionio/tests/test_extract_regex.py",
+    "line": 626,
+    "function": "test_ignore_text_applied_before_extract_text_regex",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 134,
+    "path": "changedetectionio/tests/test_filter_exist_changes.py",
+    "line": 23,
+    "function": "set_response_without_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 135,
+    "path": "changedetectionio/tests/test_filter_exist_changes.py",
+    "line": 40,
+    "function": "set_response_with_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 136,
+    "path": "changedetectionio/tests/test_filter_exist_changes.py",
+    "line": 111,
+    "function": "test_filter_doesnt_exist_then_exists_should_get_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(os.path.join(datastore_path, \"notification.txt\"))"
+   },
+   {
+    "rank": 137,
+    "path": "changedetectionio/tests/test_filter_exist_changes.py",
+    "line": 118,
+    "function": "test_filter_doesnt_exist_then_exists_should_get_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\"))"
+   },
+   {
+    "rank": 138,
+    "path": "changedetectionio/tests/test_filter_exist_changes.py",
+    "line": 120,
+    "function": "test_filter_doesnt_exist_then_exists_should_get_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 139,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 20,
+    "function": "set_response_with_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 140,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 42,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(notification_file):"
+   },
+   {
+    "rank": 141,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 105,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(notification_file)"
+   },
+   {
+    "rank": 142,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 120,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(notification_file)"
+   },
+   {
+    "rank": 143,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 134,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(notification_file)"
+   },
+   {
+    "rank": 144,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 135,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(notification_file, 'r') as f:"
+   },
+   {
+    "rank": 145,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 168,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(notification_file)"
+   },
+   {
+    "rank": 146,
+    "path": "changedetectionio/tests/test_filter_failure_notification.py",
+    "line": 170,
+    "function": "run_filter_test",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(notification_file, 'r') as f:"
+   },
+   {
+    "rank": 147,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 25,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 148,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 40,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 149,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 220,
+    "function": "test_group_tag_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\"))"
+   },
+   {
+    "rank": 150,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 223,
+    "function": "test_group_tag_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), \"r\") as f:"
+   },
+   {
+    "rank": 151,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 387,
+    "function": "test_order_of_filters_tag_filter_and_watch_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 152,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 511,
+    "function": "test_tag_json_persistence",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(tag_json_path, 'r') as f:"
+   },
+   {
+    "rank": 153,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 530,
+    "function": "test_tag_json_persistence",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(tag_json_path, 'r') as f:"
+   },
+   {
+    "rank": 154,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 537,
+    "function": "test_tag_json_persistence",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(changedetection_json_path, 'r') as f:"
+   },
+   {
+    "rank": 155,
+    "path": "changedetectionio/tests/test_group.py",
+    "line": 595,
+    "function": "test_tag_json_migration_update_27",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(changedetection_json_path, 'r') as f:"
+   },
+   {
+    "rank": 156,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 76,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(watch_json_file), f\"watch.json should exist at {watch_json_file}\""
+   },
+   {
+    "rank": 157,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 78,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_file, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 158,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 83,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(url_watches_json, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 159,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 94,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(history_txt_index_file), f\"History.txt should exist where I expect it at {history_txt_index_file}\""
+   },
+   {
+    "rank": 160,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 100,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(history_txt_index_file, \"r\") as f:"
+   },
+   {
+    "rank": 161,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 116,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(full_snapshot_history_path, 'rb') as f:"
+   },
+   {
+    "rank": 162,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 119,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(full_snapshot_history_path, 'r') as snapshot_f:"
+   },
+   {
+    "rank": 163,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 144,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_file, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 164,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 148,
+    "function": "test_consistent_history",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(url_watches_json, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 165,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 156,
+    "function": "test_check_text_history_view",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 166,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 168,
+    "function": "test_check_text_history_view",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 167,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 179,
+    "function": "test_check_text_history_view",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 168,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 201,
+    "function": "test_history_trim_global_only",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 169,
+    "path": "changedetectionio/tests/test_history_consistency.py",
+    "line": 241,
+    "function": "test_history_trim_global_override_in_watch",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 170,
+    "path": "changedetectionio/tests/test_ignore.py",
+    "line": 23,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 171,
+    "path": "changedetectionio/tests/test_ignore_text.py",
+    "line": 48,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 172,
+    "path": "changedetectionio/tests/test_ignore_text.py",
+    "line": 67,
+    "function": "set_modified_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 173,
+    "path": "changedetectionio/tests/test_ignore_text.py",
+    "line": 86,
+    "function": "set_modified_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 174,
+    "path": "changedetectionio/tests/test_ignorehyperlinks.py",
+    "line": 21,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 175,
+    "path": "changedetectionio/tests/test_ignorehyperlinks.py",
+    "line": 38,
+    "function": "set_modified_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 176,
+    "path": "changedetectionio/tests/test_ignorestatuscode.py",
+    "line": 23,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 177,
+    "path": "changedetectionio/tests/test_ignorestatuscode.py",
+    "line": 38,
+    "function": "set_some_changed_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 178,
+    "path": "changedetectionio/tests/test_ignorewhitespace.py",
+    "line": 29,
+    "function": "set_original_ignore_response_but_with_whitespace",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 179,
+    "path": "changedetectionio/tests/test_ignorewhitespace.py",
+    "line": 45,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 180,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 196,
+    "function": "set_original_ext_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 181,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 211,
+    "function": "set_modified_ext_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 182,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 236,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 183,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 251,
+    "function": "set_json_response_with_html",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 184,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 277,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 185,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 470,
+    "function": "test_ignore_json_order",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 186,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 481,
+    "function": "test_ignore_json_order",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 187,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 492,
+    "function": "test_ignore_json_order",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 188,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 507,
+    "function": "test_correct_header_detect",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 189,
+    "path": "changedetectionio/tests/test_jsonpath_jq_selector.py",
+    "line": 548,
+    "function": "test_content_type_json_with_unparsable_body",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 190,
+    "path": "changedetectionio/tests/test_live_preview.py",
+    "line": 19,
+    "function": "set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 191,
+    "path": "changedetectionio/tests/test_live_preview.py",
+    "line": 93,
+    "function": "_setup_version_list_preview",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 192,
+    "path": "changedetectionio/tests/test_llm_api_key_security.py",
+    "line": 636,
+    "function": "test_llm_clear_summary_cache_get_does_not_wipe_cache",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(summary_file, 'w') as f:"
+   },
+   {
+    "rank": 193,
+    "path": "changedetectionio/tests/test_llm_change_summary.py",
+    "line": 25,
+    "function": "_set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 194,
+    "path": "changedetectionio/tests/test_llm_preview.py",
+    "line": 41,
+    "function": "_set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 195,
+    "path": "changedetectionio/tests/test_nonrenderable_pages.py",
+    "line": 17,
+    "function": "set_nonrenderable_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 196,
+    "path": "changedetectionio/tests/test_nonrenderable_pages.py",
+    "line": 24,
+    "function": "set_zero_byte_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 197,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 88,
+    "function": "test_check_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(screenshot_dir, 'last-screenshot.png'), 'wb') as f:"
+   },
+   {
+    "rank": 198,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 157,
+    "function": "test_check_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), \"r\") as f:"
+   },
+   {
+    "rank": 199,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 220,
+    "function": "test_check_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), \"r\") as f:"
+   },
+   {
+    "rank": 200,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 263,
+    "function": "test_check_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), \"r\") as f:"
+   },
+   {
+    "rank": 201,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 342,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 202,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 351,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification-url.txt\"))"
+   },
+   {
+    "rank": 203,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 352,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification-url.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 204,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 363,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification-headers.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 205,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 370,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification-content-type.txt\"))"
+   },
+   {
+    "rank": 206,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 371,
+    "function": "test_notification_custom_endpoint_and_jinja2",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification-content-type.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 207,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 387,
+    "function": "test_global_send_test_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 208,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 427,
+    "function": "test_global_send_test_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 209,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 453,
+    "function": "test_global_send_test_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 210,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 497,
+    "function": "test_single_send_test_notification_on_watch",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 211,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 523,
+    "function": "test_single_send_test_notification_on_watch",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 212,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 541,
+    "function": "test_send_test_notification_with_system_default_format",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 213,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 574,
+    "function": "_test_color_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 214,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 614,
+    "function": "_test_color_notifications",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 215,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 646,
+    "function": "_test_custom_html_in_notification_body_not_escaped",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 216,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 682,
+    "function": "_test_custom_html_in_notification_body_not_escaped",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 217,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 718,
+    "function": "test_html_watch_diff_content_escaped_in_html_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 218,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 771,
+    "function": "test_html_watch_diff_content_escaped_in_html_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 219,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 799,
+    "function": "test_source_url_diff_content_escaped_in_html_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 220,
+    "path": "changedetectionio/tests/test_notification.py",
+    "line": 847,
+    "function": "test_source_url_diff_content_escaped_in_html_notification",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 221,
+    "path": "changedetectionio/tests/test_notification_errors.py",
+    "line": 79,
+    "function": "test_check_notification_error_handling",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), \"r\") as f:"
+   },
+   {
+    "rank": 222,
+    "path": "changedetectionio/tests/test_obfuscations.py",
+    "line": 19,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 223,
+    "path": "changedetectionio/tests/test_pdf.py",
+    "line": 39,
+    "function": "test_fetch_pdf",
+    "kind": "test code",
+    "near": "same package",
+    "code": "original_md5 = hashlib.md5(open(os.path.join(datastore_path, \"endpoint-test.pdf\"), 'rb').read()).hexdigest().upper()"
+   },
+   {
+    "rank": 224,
+    "path": "changedetectionio/tests/test_pdf.py",
+    "line": 46,
+    "function": "test_fetch_pdf",
+    "kind": "test code",
+    "near": "same package",
+    "code": "changed_md5 = hashlib.md5(open(os.path.join(datastore_path, \"endpoint-test.pdf\"), 'rb').read()).hexdigest().upper()"
+   },
+   {
+    "rank": 225,
+    "path": "changedetectionio/tests/test_preview_endpoints.py",
+    "line": 33,
+    "function": "test_fetch_pdf",
+    "kind": "test code",
+    "near": "same package",
+    "code": "original_md5 = hashlib.md5(open(os.path.join(datastore_path, \"endpoint-test.pdf\"), 'rb').read()).hexdigest().upper()"
+   },
+   {
+    "rank": 226,
+    "path": "changedetectionio/tests/test_preview_endpoints.py",
+    "line": 40,
+    "function": "test_fetch_pdf",
+    "kind": "test code",
+    "near": "same package",
+    "code": "changed_md5 = hashlib.md5(open(os.path.join(datastore_path, \"endpoint-test.pdf\"), 'rb').read()).hexdigest().upper()"
+   },
+   {
+    "rank": 227,
+    "path": "changedetectionio/tests/test_request.py",
+    "line": 151,
+    "function": "test_body_in_request",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_file, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 228,
+    "path": "changedetectionio/tests/test_request.py",
+    "line": 238,
+    "function": "test_method_in_request",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(watch_json_file, 'r', encoding='utf-8') as f:"
+   },
+   {
+    "rank": 229,
+    "path": "changedetectionio/tests/test_request.py",
+    "line": 358,
+    "function": "test_headers_textfile_in_request",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, 'headers-testtag.txt'), 'w') as f:"
+   },
+   {
+    "rank": 230,
+    "path": "changedetectionio/tests/test_request.py",
+    "line": 361,
+    "function": "test_headers_textfile_in_request",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, 'headers.txt'), 'w') as f:"
+   },
+   {
+    "rank": 231,
+    "path": "changedetectionio/tests/test_request.py",
+    "line": 365,
+    "function": "test_headers_textfile_in_request",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, uuid, 'headers.txt'), 'w') as f:"
+   },
+   {
+    "rank": 232,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 38,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 233,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 351,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(os.path.join(datastore_path, \"notification.txt\")):"
+   },
+   {
+    "rank": 234,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 401,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\")), \"Notification received\""
+   },
+   {
+    "rank": 235,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 402,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 236,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 418,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\")), \"Notification received\""
+   },
+   {
+    "rank": 237,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 419,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"notification.txt\"), 'r') as f:"
+   },
+   {
+    "rank": 238,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 430,
+    "function": "test_change_with_notification_values",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, \"notification.txt\")), \"Notification received\""
+   },
+   {
+    "rank": 239,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 492,
+    "function": "test_special_prop_examples",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as test_f:"
+   },
+   {
+    "rank": 240,
+    "path": "changedetectionio/tests/test_restock_itemprop.py",
+    "line": 525,
+    "function": "test_itemprop_as_str",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 241,
+    "path": "changedetectionio/tests/test_rss.py",
+    "line": 50,
+    "function": "set_original_cdata_xml",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 242,
+    "path": "changedetectionio/tests/test_rss.py",
+    "line": 67,
+    "function": "set_html_content",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"wb\") as f:"
+   },
+   {
+    "rank": 243,
+    "path": "changedetectionio/tests/test_rss.py",
+    "line": 196,
+    "function": "test_rss_bad_chars_breaking",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 244,
+    "path": "changedetectionio/tests/test_rss.py",
+    "line": 210,
+    "function": "test_rss_bad_chars_breaking",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 245,
+    "path": "changedetectionio/tests/test_rss_group.py",
+    "line": 19,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 246,
+    "path": "changedetectionio/tests/test_rss_group.py",
+    "line": 34,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 247,
+    "path": "changedetectionio/tests/test_rss_reader_mode.py",
+    "line": 60,
+    "function": "set_xmlns_purl_content",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 248,
+    "path": "changedetectionio/tests/test_rss_reader_mode.py",
+    "line": 100,
+    "function": "set_original_cdata_xml",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 249,
+    "path": "changedetectionio/tests/test_rss_single_watch.py",
+    "line": 41,
+    "function": "test_rss_single_watch_order.set_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 250,
+    "path": "changedetectionio/tests/test_rss_single_watch.py",
+    "line": 140,
+    "function": "test_rss_categories_from_tags",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 251,
+    "path": "changedetectionio/tests/test_rss_single_watch.py",
+    "line": 184,
+    "function": "test_rss_categories_from_tags",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 252,
+    "path": "changedetectionio/tests/test_security.py",
+    "line": 28,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 253,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 28,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 254,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 49,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum1), \"First check should create checksum file for watch 1\""
+   },
+   {
+    "rank": 255,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 50,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum2), \"First check should create checksum file for watch 2\""
+   },
+   {
+    "rank": 256,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 68,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(checksum1), \"Settings change should delete checksum for watch 1\""
+   },
+   {
+    "rank": 257,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 69,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(checksum2), \"Settings change should delete checksum for watch 2\""
+   },
+   {
+    "rank": 258,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 76,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum1), \"Reprocessing should recreate checksum file for watch 1\""
+   },
+   {
+    "rank": 259,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 77,
+    "function": "test_settings_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum2), \"Reprocessing should recreate checksum file for watch 2\""
+   },
+   {
+    "rank": 260,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 94,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 261,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 118,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_with), \"First check should create checksum for tagged watch\""
+   },
+   {
+    "rank": 262,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 119,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_without), \"First check should create checksum for untagged watch\""
+   },
+   {
+    "rank": 263,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 138,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(checksum_with), \"Tag change should delete checksum for watch WITH tag\""
+   },
+   {
+    "rank": 264,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 139,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_without), \"Tag change should NOT delete checksum for watch WITHOUT tag\""
+   },
+   {
+    "rank": 265,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 146,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_with), \"Reprocessing should recreate checksum for tagged watch\""
+   },
+   {
+    "rank": 266,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 147,
+    "function": "test_tag_change_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_without), \"Untagged watch should still have its checksum\""
+   },
+   {
+    "rank": 267,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 164,
+    "function": "test_tag_change_via_api_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 268,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 185,
+    "function": "test_tag_change_via_api_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_file), \"First check should create checksum file\""
+   },
+   {
+    "rank": 269,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 199,
+    "function": "test_tag_change_via_api_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if os.path.isfile(checksum_file):"
+   },
+   {
+    "rank": 270,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 201,
+    "function": "test_tag_change_via_api_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(checksum_file, 'r') as f:"
+   },
+   {
+    "rank": 271,
+    "path": "changedetectionio/tests/test_settings_tag_force_reprocess.py",
+    "line": 206,
+    "function": "test_tag_change_via_api_forces_reprocess",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert not os.path.isfile(checksum_file), \"API tag update should delete checksum\""
+   },
+   {
+    "rank": 272,
+    "path": "changedetectionio/tests/test_trigger.py",
+    "line": 22,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 273,
+    "path": "changedetectionio/tests/test_trigger.py",
+    "line": 39,
+    "function": "set_modified_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 274,
+    "path": "changedetectionio/tests/test_trigger.py",
+    "line": 58,
+    "function": "set_modified_with_trigger_text_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 275,
+    "path": "changedetectionio/tests/test_trigger_regex.py",
+    "line": 21,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 276,
+    "path": "changedetectionio/tests/test_trigger_regex.py",
+    "line": 57,
+    "function": "test_trigger_regex_functionality",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 277,
+    "path": "changedetectionio/tests/test_trigger_regex.py",
+    "line": 67,
+    "function": "test_trigger_regex_functionality",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 278,
+    "path": "changedetectionio/tests/test_trigger_regex_with_filter.py",
+    "line": 22,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 279,
+    "path": "changedetectionio/tests/test_trigger_regex_with_filter.py",
+    "line": 59,
+    "function": "test_trigger_regex_functionality_with_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 280,
+    "path": "changedetectionio/tests/test_trigger_regex_with_filter.py",
+    "line": 71,
+    "function": "test_trigger_regex_functionality_with_filter",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 281,
+    "path": "changedetectionio/tests/test_unique_lines.py",
+    "line": 21,
+    "function": "set_original_ignore_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 282,
+    "path": "changedetectionio/tests/test_unique_lines.py",
+    "line": 37,
+    "function": "set_modified_swapped_lines",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 283,
+    "path": "changedetectionio/tests/test_unique_lines.py",
+    "line": 54,
+    "function": "set_modified_swapped_lines_with_extra_text_for_sorting",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 284,
+    "path": "changedetectionio/tests/test_unique_lines.py",
+    "line": 69,
+    "function": "set_modified_with_trigger_text_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 285,
+    "path": "changedetectionio/tests/test_watch_edited_flag.py",
+    "line": 25,
+    "function": "set_test_content",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 286,
+    "path": "changedetectionio/tests/test_watch_edited_flag.py",
+    "line": 178,
+    "function": "test_watch_edited_flag_prevents_skip",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(checksum_file), \"First check should create last-checksum.txt file\""
+   },
+   {
+    "rank": 287,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 37,
+    "function": "set_rss_atom_feed_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 288,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 57,
+    "function": "set_original_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 289,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 75,
+    "function": "set_modified_response",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 290,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 112,
+    "function": "test_check_xpath_filter_utf8",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 291,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 161,
+    "function": "test_check_xpath_text_function_utf8",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 292,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 291,
+    "function": "test_xpath1_lxml",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"wb\") as f:"
+   },
+   {
+    "rank": 293,
+    "path": "changedetectionio/tests/test_xpath_selector.py",
+    "line": 375,
+    "function": "test_various_rules",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, \"endpoint-content.txt\"), \"w\") as f:"
+   },
+   {
+    "rank": 294,
+    "path": "changedetectionio/tests/util.py",
+    "line": 41,
+    "function": "write_test_file_and_sync",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(filepath, mode) as f:"
+   },
+   {
+    "rank": 295,
+    "path": "changedetectionio/tests/util.py",
+    "line": 125,
+    "function": "wait_for_notification_endpoint_output",
+    "kind": "test code",
+    "near": "same package",
+    "code": "if isfile(notification_file):"
+   },
+   {
+    "rank": 296,
+    "path": "changedetectionio/tests/visualselector/test_fetch_data.py",
+    "line": 57,
+    "function": "test_visual_selector_content_ready",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, uuid, 'last-screenshot.png')), \"last-screenshot.png should exist\""
+   },
+   {
+    "rank": 297,
+    "path": "changedetectionio/tests/visualselector/test_fetch_data.py",
+    "line": 58,
+    "function": "test_visual_selector_content_ready",
+    "kind": "test code",
+    "near": "same package",
+    "code": "assert os.path.isfile(os.path.join(datastore_path, uuid, 'elements.deflate')), \"xpath elements.deflate data should exist\""
+   },
+   {
+    "rank": 298,
+    "path": "changedetectionio/tests/visualselector/test_fetch_data.py",
+    "line": 61,
+    "function": "test_visual_selector_content_ready",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, uuid, 'elements.deflate'), 'rb') as f:"
+   },
+   {
+    "rank": 299,
+    "path": "changedetectionio/tests/visualselector/test_fetch_data.py",
+    "line": 301,
+    "function": "test_visual_selector_xpath_carries_no_page_markup",
+    "kind": "test code",
+    "near": "same package",
+    "code": "with open(os.path.join(datastore_path, uuid, 'elements.deflate'), 'rb') as f:"
+   }
+  ],
+  "guard": {
+   "guard_call": "self._resolve_watch_config_path",
+   "guard_sinks": [
+    "os.path.isfile",
+    "open"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-resolve_watch_config_path-param",
+  "warnings": 0,
+  "seconds": 19.6
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "31a760c2147e3e73a403baf6d7de34dc50429c85",
+  "date": "2026-04-04",
+  "subject": "CVE-2026-35490 - Authentication Bypass via Decorator Ordering",
+  "py_files": 4,
+  "files": 4,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 12,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "dadc804567a51f803cd6715f7885c11a247915f6",
+  "date": "2026-03-26",
+  "subject": "Security: XPath json-doc() Arbitrary File Read Bypass ( Similar fix as CVE-2026-29039 )",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "65517a9c74a0cbe1a4661314470b28131ef5557f",
+  "date": "2026-03-26",
+  "subject": "CVE-2026-33981 - Environment Variable Disclosure via jq env Builtin in Include Filters",
+  "py_files": 2,
+  "files": 2,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-validate_jq_expression-param",
+    ""
+   ]
+  ],
+  "findings": [],
+  "guard": {
+   "guard_call": "validate_jq_expression",
+   "guard_sinks": [
+    "jq.compile"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-validate_jq_expression-param",
+  "warnings": 0,
+  "seconds": 9.7
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "ec7d56f85d1e9690fca7cb4711c1fb20dffec780",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29038 - Reflected XSS in RSS Tag Error Response",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.0
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "417d57e5749441e4be9acc4010369bded805d66f",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29039 - XPath - Arbitrary File Read via unparsed-text()",
+  "py_files": 3,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.2
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "1d7d812eb0faab37042246e2fbce04f29bb1b3aa",
+  "date": "2026-03-04",
+  "subject": "CVE-2026-29065 - fix(backups): patch zip slip advisory, zip bomb, upload size limit, UUID ",
+  "py_files": 3,
+  "files": 4,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 8,
+  "tried": [
+   [
+    "ps-guard-match-param",
+    "the rule still flags the fixed code at changedetectionio/blueprint/backups/__init__.py:24, changedetectionio/blueprint/backups/__init__.py:32, changedetectionio/blueprint/backups/__init__.py:38"
+   ],
+   [
+    "ps-guard-startswith-param",
+    "the rule still flags the fixed code at changedetectionio/blueprint/backups/__init__.py:63, changedetectionio/blueprint/backups/__init__.py:69, changedetectionio/blueprint/backups/restore.py:112"
+   ],
+   [
+    "ps-guard-realpath-param",
+    "the rule still flags the fixed code at changedetectionio/blueprint/backups/__init__.py:63, changedetectionio/blueprint/backups/__init__.py:69, changedetectionio/blueprint/backups/restore.py:112"
+   ],
+   [
+    "ps-guard-extract-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 9.3
+ },
+ {
+  "repo": "changedetection.io",
+  "sha": "1889a10ef6c7bbbf6c92af83104c6b2454940929",
+  "date": "2026-03-01",
+  "subject": "CVE-2026-27696 Small fix - Restricted hostnames can still be added but are only checked at",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 3,
+  "tried": [],
+  "seconds": 0.1
+ },
+ {
+  "repo": "gradio",
+  "sha": "56f0f8d9be57b0737b1f967fb90eed336e647212",
+  "date": "2026-10-27",
+  "subject": "Require brotli>=1.2.1 (CVE-2026-111497) (#14015)",
+  "py_files": 3,
+  "files": 7,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 3,
+  "tried": [],
+  "seconds": 0.7
+ },
+ {
+  "repo": "gradio",
+  "sha": "29aa48fe8cf6fb328f97def3426489e9a137cf73",
+  "date": "2026-09-18",
+  "subject": "Fix deep links on Windows (#13868)",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at gradio/routes.py:1269",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 4,
+  "tried": [
+   [
+    "ps-guard-fullmatch-param",
+    "the rule still flags the fixed code at gradio/routes.py:503, gradio/routes.py:557, gradio/routes.py:676"
+   ],
+   [
+    "ps-guard-fullmatch-param",
+    "the rule still flags the fixed code at gradio/routes.py:1269"
+   ]
+  ],
+  "seconds": 11.5
+ },
+ {
+  "repo": "gradio",
+  "sha": "ca665253e4ee3091797463c6ba67c15c83783a6a",
+  "date": "2026-05-31",
+  "subject": "fix: open-redirect bypass in oauth._redirect_to_target (4+ leading slashes) (#13438)",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.3
+ },
+ {
+  "repo": "gradio",
+  "sha": "e65d2e183b17c2ef4e08440821f634d8b7a4e339",
+  "date": "2026-05-31",
+  "subject": "fix: path traversal in gr.FileExplorer.preprocess (GHSA-qqr5-x4m8-g4gq) (#13437)",
+  "py_files": 2,
+  "files": 3,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-guard-safe_join-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "gradio/utils.py",
+    "line": 1775,
+    "function": "safe_join",
+    "kind": "application code",
+    "near": "same package",
+    "code": "fullpath = os.path.join(directory, filename)"
+   },
+   {
+    "rank": 2,
+    "path": "js/_website/generate_jsons/generate.py",
+    "line": 17,
+    "function": "make_dir",
+    "kind": "application code",
+    "near": "elsewhere",
+    "code": "return os.path.abspath(os.path.join(root, path))"
+   },
+   {
+    "rank": 3,
+    "path": "js/_website/generate_jsons/generate.py",
+    "line": 32,
+    "function": "download_from_s3",
+    "kind": "application code",
+    "near": "elsewhere",
+    "code": "local_file_path = os.path.join(local_dir, os.path.relpath(s3_key, s3_folder))"
+   },
+   {
+    "rank": 4,
+    "path": "demo/super_html/run.py",
+    "line": 364,
+    "function": "list_directory",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "{\"name\": item, \"is_dir\": os.path.isdir(os.path.join(path, item))}"
+   },
+   {
+    "rank": 5,
+    "path": "js/_website/generate_jsons/src/docs/__init__.py",
+    "line": 335,
+    "function": "length",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "if os.path.exists(os.path.join(DEMOS_DIR, demo, \"run.py\")):"
+   },
+   {
+    "rank": 6,
+    "path": "js/_website/generate_jsons/src/docs/__init__.py",
+    "line": 336,
+    "function": "length",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "demo_file = os.path.join(DEMOS_DIR, demo, \"run.py\")"
+   },
+   {
+    "rank": 7,
+    "path": "scripts/copy_demos.py",
+    "line": 55,
+    "function": "copy_all_demos",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "os.path.join(source_dir, demo),"
+   },
+   {
+    "rank": 8,
+    "path": "scripts/copy_demos.py",
+    "line": 56,
+    "function": "copy_all_demos",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "os.path.join(dest_dir, demo),"
+   },
+   {
+    "rank": 9,
+    "path": "scripts/generate_skill.py",
+    "line": 348,
+    "function": "generate_to",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "references_dir = os.path.join(output_dir, \"references\")"
+   },
+   {
+    "rank": 10,
+    "path": "scripts/generate_skill.py",
+    "line": 353,
+    "function": "generate_to",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "with open(os.path.join(output_dir, \"SKILL.md\"), \"w\") as f:"
+   },
+   {
+    "rank": 11,
+    "path": "scripts/generate_skill.py",
+    "line": 358,
+    "function": "generate_to",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "with open(os.path.join(references_dir, \"examples.md\"), \"w\") as f:"
+   },
+   {
+    "rank": 12,
+    "path": "scripts/generate_skill.py",
+    "line": 362,
+    "function": "generate_to",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "with open(os.path.join(references_dir, \"api-signatures.md\"), \"w\") as f:"
+   },
+   {
+    "rank": 13,
+    "path": "scripts/generate_skill.py",
+    "line": 366,
+    "function": "generate_to",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "with open(os.path.join(references_dir, \"event-listeners.md\"), \"w\") as f:"
+   },
+   {
+    "rank": 14,
+    "path": "scripts/generate_skill.py",
+    "line": 388,
+    "function": "check",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "existing = os.path.join(output_dir, fname)"
+   }
+  ],
+  "guard": {
+   "guard_call": "self._safe_join",
+   "guard_sinks": [
+    "os.path.normpath",
+    "os.path.join"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-safe_join-param",
+  "warnings": 0,
+  "seconds": 11.9
+ },
+ {
+  "repo": "gradio",
+  "sha": "ad6ac110ff223e904c357100a3231254235c1f23",
+  "date": "2024-03-26",
+  "subject": "Bugfix: `..` in filename throwing error while loading in output. (#7795)",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.2
+ },
+ {
+  "repo": "gradio",
+  "sha": "ea5bef27255847382172c5819a09f01ff1edfb8b",
+  "date": "2023-06-20",
+  "subject": "Improve make_waveform (#4570)",
+  "py_files": 3,
+  "files": 4,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "CWE-78",
+  "shape": "shell-removed",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-cwe-78-shell-removed-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-78-shell-removed-fix-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-78-shell-removed-fix-sinks-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "demo/generate_notebooks.py",
+    "line": 14,
+    "function": "git_tracked",
+    "kind": "example or script code",
+    "near": "elsewhere",
+    "code": "osstdout = subprocess.Popen(f\"cd {demo} && git ls-files --error-unmatch {file}\", shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, close_fds=True)"
+   }
+  ],
+  "guard": {
+   "guard_call": null,
+   "guard_sinks": null,
+   "other_checks": null,
+   "trusted_params": null
+  },
+  "rule_id": "ps-cwe-78-shell-removed-fix-sinks-param",
+  "warnings": 0,
+  "seconds": 15.4
+ },
+ {
+  "repo": "gradio",
+  "sha": "b9c693f26d2e32c16b40f3d6d34f41528cc4a48b",
+  "date": "2023-06-10",
+  "subject": "gr.Number() max/min limit (#3991)",
+  "py_files": 5,
+  "files": 10,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 9,
+  "tried": [],
+  "seconds": 0.9
+ },
+ {
+  "repo": "gradio",
+  "sha": "0caef4805016966f74a750f2761fdee4d01d02c5",
+  "date": "2023-05-31",
+  "subject": "Prevent path traversal in `/file` routes (#4370)",
+  "py_files": 3,
+  "files": 4,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 3,
+  "tried": [],
+  "seconds": 0.3
+ },
+ {
+  "repo": "mlflow",
+  "sha": "d64cc8b673f71d29d93a7845fc179946ad56a881",
+  "date": "2026-10-29",
+  "subject": "Fix FileStore trace path traversal (CVE-2026-53995) (#26842)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at mlflow/store/tracking/file_store.py:1803, mlflow/store/tracking/file_store.py:1805",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-validate_new_trace_id-param",
+    "the rule still flags the fixed code at mlflow/store/tracking/file_store.py:1814, mlflow/store/tracking/file_store.py:1906"
+   ],
+   [
+    "ps-guard-validate_path_component-param",
+    "the rule still flags the fixed code at mlflow/store/tracking/file_store.py:1803, mlflow/store/tracking/file_store.py:1805"
+   ]
+  ],
+  "seconds": 18.2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "407452b38aeb332a0e2a1152da93e53a4f2c94c0",
+  "date": "2026-06-01",
+  "subject": "Reject path traversal in project zip extraction (#23713)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.4
+ },
+ {
+  "repo": "mlflow",
+  "sha": "520a21ba71ad950b7b740b07e62933772fe71add",
+  "date": "2026-03-23",
+  "subject": "Fix tar path traversal vulnerability in `extract_archive_to_dir` (#21824)",
+  "py_files": 3,
+  "files": 3,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 3,
+  "tried": [
+   [
+    "ps-guard-safe_extractall-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "tests/utils/test_file_utils.py",
+    "line": 85,
+    "function": "test_make_tarfile",
+    "kind": "test code",
+    "near": "same file",
+    "code": "handle.extractall(path=extract_dir)"
+   },
+   {
+    "rank": 2,
+    "path": "mlflow/projects/utils.py",
+    "line": 180,
+    "function": "_unzip_repo",
+    "kind": "application code",
+    "near": "same package",
+    "code": "zip_in.extractall(dst_dir)"
+   },
+   {
+    "rank": 3,
+    "path": "dev/generate_protos.py",
+    "line": 231,
+    "function": "download_and_extract_protoc",
+    "kind": "application code",
+    "near": "elsewhere",
+    "code": "zip_ref.extractall(CACHE_DIR / f\"protoc-{version}\")"
+   }
+  ],
+  "guard": {
+   "guard_call": "_safe_extractall",
+   "guard_sinks": [
+    "tar.extractall"
+   ],
+   "other_checks": [
+    "check_tarfile_security"
+   ],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-safe_extractall-param",
+  "warnings": 0,
+  "seconds": 21.2
+ },
+ {
+  "repo": "mlflow",
+  "sha": "6e801f4259d96804c73107315b24cef0f6aa115a",
+  "date": "2026-02-17",
+  "subject": "Fix arbitrary file read via prompt tag validation bypass in Model Registry (#20833)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.7
+ },
+ {
+  "repo": "mlflow",
+  "sha": "202fac4c83ccc8544c087c142b80196d0e60695c",
+  "date": "2026-01-05",
+  "subject": "Fix Command Injection in model serving (#19738)",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "CWE-78",
+  "shape": "add-sanitiser",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-cwe-78-add-sanitiser-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-78-add-sanitiser-all-sinks-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 3.7
+ },
+ {
+  "repo": "mlflow",
+  "sha": "361b6f620adf98385c6721e384fb5ef9a30bb05e",
+  "date": "2025-12-24",
+  "subject": "fix(security): prevent command injection via malicious model artifacts (#19583)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.0
+ },
+ {
+  "repo": "mlflow",
+  "sha": "3ce5cf5726c3d613c43cc6c3378523b3d4f6ae1d",
+  "date": "2025-12-19",
+  "subject": "Fix SQL injection vulnerability in UC function execution (#19381)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at mlflow/gateway/uc_function_utils.py:189",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-guard-quote_identifier-param",
+    "the rule still flags the fixed code at mlflow/gateway/uc_function_utils.py:189"
+   ]
+  ],
+  "seconds": 2.0
+ },
+ {
+  "repo": "mlflow",
+  "sha": "5bf2ec2bd4222a18d78631183ac7f6b752afe8a4",
+  "date": "2025-12-10",
+  "subject": "Fix artifact path traversal vector (#19260)",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at mlflow/store/tracking/file_store.py:631",
+  "spec": "CWE-22",
+  "shape": "add-sanitiser",
+  "fixed_functions": 3,
+  "tried": [
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks-param",
+    "the rule still flags the fixed code at mlflow/store/tracking/file_store.py:631"
+   ]
+  ],
+  "seconds": 9.6
+ }
+]
