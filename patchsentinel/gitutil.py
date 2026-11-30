@@ -46,8 +46,16 @@ def commit_diff(repo: str, commit: str) -> str:
 
 def snapshot(repo: str, commit: str, dest: Path) -> Path:
     """Export the whole repository as it was at `commit` into `dest`."""
-    data = subprocess.run(["git", "-C", repo, "archive", commit],
-                          capture_output=True, check=True).stdout
+    message = ""
+    for _ in range(2):                      # a large repository cloned without file contents can fail once on a bad download
+        proc = subprocess.run(["git", "-C", repo, "archive", commit], capture_output=True)
+        if proc.returncode == 0:
+            break
+        message = proc.stderr.decode(errors="replace").strip()
+    else:
+        raise GitError(f"git could not export commit {commit[:7]}: {message or 'no message from git'}. "
+                       "If the repository was cloned from GitHub, check the network connection and try again.")
+    data = proc.stdout
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         tar.extractall(dest, filter="data")
     return dest

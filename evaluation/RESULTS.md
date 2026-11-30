@@ -125,3 +125,48 @@ Fix (Mar 2026): `tar.extractall` replaced by `_safe_extractall` (checks each arc
 2. None of the 6 findings that were fully checked was a vulnerability. Library behaviour (SQLAlchemy and Python's zipfile) made them safe, and the rule cannot see that.
 3. This is why parameter-flow rules report "review" and not "Fix incomplete". The tool narrows the search to a few lines. A person decides.
 4. To show a true positive, a commit where the first fix was known to be incomplete is needed (for example a CVE that needed a second patch). None has been run yet.
+
+---
+
+# Held-out run on four projects the tool had never seen (30 Nov 2026)
+
+Code frozen before the run (only report fields were added since the second run; no detection logic changed).
+Projects: werkzeug, django, salt, notebook. Same keyword picker, up to 8 commits each: 25 commits.
+Static tier only. Exact commits: `candidates_2026-11-30_heldout.json`; results: `results_2026-11-30_heldout.json`.
+
+| Outcome | Commits |
+| --- | --- |
+| Rule verified | 6 (24%) |
+| No fix shape recognised | 14 |
+| Rule built, but it does not fire before the fix | 4 |
+| Rule built, but it still fires inside the fixed code | 1 |
+
+The first two runs on the six development projects verified 2/33 and then 7/33 (21%). The rate on unseen projects (24%) is
+not lower, but the sample is small (25 commits) and the picker is keyword-based, so this does not show the rate would hold elsewhere.
+
+## The six verified rules, read by hand
+
+| Commit | What it really is | Findings | Reading |
+| --- | --- | --- | --- |
+| django 3a2ec437 CVE-2026-114582 (GDAL SRS) | security fix | 0 | nothing to review |
+| django ecb2b77b CVE-2026-111362 (GeoJSON CRS) | security fix | 46 | all are calls to `force_bytes(...)` across gis, auth hashers, mail and crypto code. The rule is too broad: it treats a common helper as the dangerous call. Noise, not findings |
+| salt 773da603, a222739b | bump of the packaged pip version | 0 | **not a security fix**: the picker matched a keyword and the tool still verified a rule |
+| salt ea1b29d7 | new feature (per-file jinja2 header) | 4 | **not a security fix**; 3 findings are in test code, 1 in `salt/auth/ldap.py` (`env.from_string`), not checked further |
+| werkzeug acc999ef (SharedDataMiddleware uses safe_join) | security fix (2019) | 1 | `get_file_loader` returns a path that the application developer configures; the request path is ignored. Checked in the code: **not exploitable** |
+
+## What this shows
+
+1. Still no true positive: 0 of the findings that could be checked were real.
+2. **3 of the 6 verified rules came from commits that are not security fixes.** The generic "project's own check" shape
+   verifies a rule for any change that adds a guard call, so verification alone does not show a fix is a security fix.
+   This is a precision problem to fix: such rules carry no weakness class, and they should be reported as Unverified unless
+   the commit is tied to one of the four weakness types.
+3. Rules with a broad dangerous call (`force_bytes`) produce noise. A limit on the number of findings, or a requirement that the
+   dangerous call is one of the catalogued sinks, would stop this.
+4. 14 of 25 commits have no recognised fix shape, which is consistent with the first runs (17 of 33).
+
+## Tracing the GitPython case (1b0d2d9b, GHSA-23mf-xhv8-69c2)
+
+A real incomplete fix (the first patch guarded diff, blame and tag; `Head.checkout()` was patched later). Result: Unverified
+(the rule still fired in the fixed code at three lines). The missed function was not reported. This is argument injection, outside the four
+weakness types, so it is documented as a limit and not counted as a failure of the in-scope design.

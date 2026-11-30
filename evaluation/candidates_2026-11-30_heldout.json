@@ -1,0 +1,202 @@
+[
+ {
+  "repo": "django",
+  "sha": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+  "date": "2026-11-27",
+  "subject": "Fixed #37538, Refs CVE-2026-84429 -- Ignored unparsable media ranges in Accept headers.",
+  "py_files": 2,
+  "files": 2
+ },
+ {
+  "repo": "django",
+  "sha": "baa7a80973d32beaa90beed500bd91b17f7c3172",
+  "date": "2026-11-24",
+  "subject": "Refs CVE-2026-15830 -- Fixed GEOSLimitTest failures on GEOS 3.11.",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "django",
+  "sha": "89e3b1bfcf312d20397c6dd7bc7970c46f384851",
+  "date": "2026-11-05",
+  "subject": "Refs CVE-2026-15307 -- Optimized lookup preparation of GeoJSON geometries.",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "django",
+  "sha": "3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f",
+  "date": "2026-10-19",
+  "subject": "Fixed CVE-2026-114582 -- Blocked file and network access when setting SRS on GDAL 3.9+.",
+  "py_files": 7,
+  "files": 12
+ },
+ {
+  "repo": "django",
+  "sha": "f5b039a619b3b5394ea5b966e17c7546fda6f937",
+  "date": "2026-10-20",
+  "subject": "Fixed CVE-2026-113733 -- Fixed password hash disclosure to \"view only\" admin users with cu",
+  "py_files": 3,
+  "files": 5
+ },
+ {
+  "repo": "django",
+  "sha": "c0b7e5e4e4546e8ddc58262f1945938bb9d9ac2d",
+  "date": "2026-10-21",
+  "subject": "Fixed CVE-2026-113593 -- Differentiated empty and missing headers in response cache.",
+  "py_files": 2,
+  "files": 5
+ },
+ {
+  "repo": "django",
+  "sha": "ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+  "date": "2026-10-16",
+  "subject": "Fixed CVE-2026-111362 -- Blocked external CRS values in GeoJSON geometries.",
+  "py_files": 7,
+  "files": 19
+ },
+ {
+  "repo": "django",
+  "sha": "af4319f7217e33ad5db747226765f09b49ec07ba",
+  "date": "2026-10-06",
+  "subject": "Fixed CVE-2026-111211 -- Escaped log messages in BaseGeometryWidget.deserialize().",
+  "py_files": 2,
+  "files": 5
+ },
+ {
+  "repo": "notebook",
+  "sha": "7b856fb21dd11cf0527092cfdad0c2093bf64697",
+  "date": "2015-03-28",
+  "subject": "Fix for CVE-2014-3566 'POODLE' SSL attack, original commit '22c4922f4796078c5613de9e07e66b",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "salt",
+  "sha": "4c667e88fd918d2828e8d23d7eeafadf9a4f72a2",
+  "date": "2026-10-20",
+  "subject": "Quote scp paths in salt-ssh to support paths with spaces (#70085)",
+  "py_files": 5,
+  "files": 8
+ },
+ {
+  "repo": "salt",
+  "sha": "4d75202000225cbe7285e74ac0315a69e3cf9d39",
+  "date": "2026-08-24",
+  "subject": "Bump packaged pip to 26.2",
+  "py_files": 1,
+  "files": 3
+ },
+ {
+  "repo": "salt",
+  "sha": "773da6034872cdd46f6f06bd0de6667d657b345b",
+  "date": "2026-07-23",
+  "subject": "Bump packaged pip from 25.2 to 26.1.2, drop urllib3 hand-patch (#69854)",
+  "py_files": 2,
+  "files": 5
+ },
+ {
+  "repo": "salt",
+  "sha": "a2d36eeb72fb923a1abbac8ff0250f8021d5e458",
+  "date": "2026-07-23",
+  "subject": "Patch vendored tornado for CVE-2026-49853 (auth/cookie header leak on cross-origin redirec",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "salt",
+  "sha": "a222739b196bbb89c2cb3dc75d138eeb5716619a",
+  "date": "2026-07-22",
+  "subject": "Bump packaged pip from 25.2 to 26.1.2, drop urllib3 hand-patch (#69853)",
+  "py_files": 2,
+  "files": 6
+ },
+ {
+  "repo": "salt",
+  "sha": "f237b6f036a823d7129027652b7742e2ec4f1ee6",
+  "date": "2026-07-22",
+  "subject": "Patch vendored tornado for CVE-2026-49855 (gzip decompression bomb) (#69849)",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "salt",
+  "sha": "ea1b29d7689f371188e675500f15939b31a8a534",
+  "date": "2026-07-06",
+  "subject": "Add per-file #jinja2: header to override Jinja environment options (fixes #35398) (#69532)",
+  "py_files": 7,
+  "files": 9
+ },
+ {
+  "repo": "salt",
+  "sha": "d57c9f0ab56c4bcda5132f9a9deccd98927218e0",
+  "date": "2026-06-19",
+  "subject": "Patch onedir Lib/ssl.py instead of dropping sitecustomize for cpython#104135",
+  "py_files": 4,
+  "files": 5
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "f54fe98026253e70fbbcd35a6b52fb67cfff1c03",
+  "date": "2026-02-18",
+  "subject": "safe_join prevents Windows special device names in multi-segment paths",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "37797aba260022c871718e0908b472727d366d09",
+  "date": "2026-01-04",
+  "subject": "`safe_join` prevents windows special device names with compound extensions",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "9bdec46fe4955f085348ffc666b9edafff83aee2",
+  "date": "2025-11-27",
+  "subject": "safe_join prevents windows special device names",
+  "py_files": 3,
+  "files": 4
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "7f0c0595bfc897f19795c49f17afa8fecfbfa78f",
+  "date": "2022-03-15",
+  "subject": "safe_join keeps directory=\"\" as relative path",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "acc999ef7fe2783acfa9ece286b8341b5f567367",
+  "date": "2019-07-15",
+  "subject": "SharedDataMiddleware uses safe_join",
+  "py_files": 2,
+  "files": 3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "4ce18dfeaa33749bf0568ee57cde0b311ddbc74a",
+  "date": "2017-06-13",
+  "subject": "Typo fix for a `safe_join` docstring",
+  "py_files": 1,
+  "files": 1
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "2497866d7eafa64ca5eb4fb3d1747c05036bf318",
+  "date": "2017-05-16",
+  "subject": "Port of pallets/flask#2284 (safe_join bug)",
+  "py_files": 1,
+  "files": 2
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "d95e6c6438f27eabd3a5ac32c4f28aac77185659",
+  "date": "2016-07-22",
+  "subject": "Update documentation for secure_filename",
+  "py_files": 1,
+  "files": 1
+ }
+]

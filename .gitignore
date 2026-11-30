@@ -1,6 +1,11 @@
-.venv/
+cd ~/Desktop/projects/FYP/patchsentinel-mvp
+cat > .gitignore <<'E'
 __pycache__/
-.pytest_cache/
 *.pyc
-report.json
+.pytest_cache/
+.venv/
+reports/
+patchsentinel_settings.json
+*.log
 .env
+E

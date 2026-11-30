@@ -1,0 +1,1018 @@
+[
+ {
+  "repo": "django",
+  "sha": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+  "date": "2026-11-27",
+  "subject": "Fixed #37538, Refs CVE-2026-84429 -- Ignored unparsable media ranges in Accept headers.",
+  "py_files": 2,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 1.6
+ },
+ {
+  "repo": "django",
+  "sha": "baa7a80973d32beaa90beed500bd91b17f7c3172",
+  "date": "2026-11-24",
+  "subject": "Refs CVE-2026-15830 -- Fixed GEOSLimitTest failures on GEOS 3.11.",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.9
+ },
+ {
+  "repo": "django",
+  "sha": "89e3b1bfcf312d20397c6dd7bc7970c46f384851",
+  "date": "2026-11-05",
+  "subject": "Refs CVE-2026-15307 -- Optimized lookup preparation of GeoJSON geometries.",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.8
+ },
+ {
+  "repo": "django",
+  "sha": "3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f",
+  "date": "2026-10-19",
+  "subject": "Fixed CVE-2026-114582 -- Blocked file and network access when setting SRS on GDAL 3.9+.",
+  "py_files": 7,
+  "files": 12,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-lstrip-param",
+    ""
+   ]
+  ],
+  "findings": [],
+  "guard": {
+   "guard_call": "user_input.lstrip",
+   "guard_sinks": [
+    "capi.from_user_input"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-lstrip-param",
+  "warnings": 0,
+  "seconds": 18.2
+ },
+ {
+  "repo": "django",
+  "sha": "f5b039a619b3b5394ea5b966e17c7546fda6f937",
+  "date": "2026-10-20",
+  "subject": "Fixed CVE-2026-113733 -- Fixed password hash disclosure to \"view only\" admin users with cu",
+  "py_files": 3,
+  "files": 5,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule still flags the fixed code at django/contrib/admin/utils.py:448, django/contrib/admin/utils.py:465, django/contrib/admin/utils.py:482",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-guard-issubclass-param",
+    "the rule still flags the fixed code at django/contrib/admin/utils.py:448, django/contrib/admin/utils.py:465, django/contrib/admin/utils.py:482"
+   ]
+  ],
+  "seconds": 3.9
+ },
+ {
+  "repo": "django",
+  "sha": "c0b7e5e4e4546e8ddc58262f1945938bb9d9ac2d",
+  "date": "2026-10-21",
+  "subject": "Fixed CVE-2026-113593 -- Differentiated empty and missing headers in response cache.",
+  "py_files": 2,
+  "files": 5,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 3,
+  "tried": [],
+  "seconds": 1.4
+ },
+ {
+  "repo": "django",
+  "sha": "ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+  "date": "2026-10-16",
+  "subject": "Fixed CVE-2026-111362 -- Blocked external CRS values in GeoJSON geometries.",
+  "py_files": 7,
+  "files": 19,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-check-param",
+    "the rule still flags the fixed code at django/contrib/gis/gdal/geometries.py:92, django/contrib/gis/gdal/geometries.py:105, django/contrib/gis/gdal/geometries.py:108"
+   ],
+   [
+    "ps-guard-check-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "django/contrib/gis/gdal/geometries.py",
+    "line": 181,
+    "function": "OGRGeometry.from_gml",
+    "kind": "application code",
+    "near": "same class",
+    "code": "return cls(capi.from_gml(force_bytes(gml_string)))"
+   },
+   {
+    "rank": 2,
+    "path": "django/contrib/gis/gdal/datasource.py",
+    "line": 67,
+    "function": "DataSource.__init__",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "force_bytes(ds_input),"
+   },
+   {
+    "rank": 3,
+    "path": "django/contrib/gis/gdal/datasource.py",
+    "line": 96,
+    "function": "DataSource.__getitem__",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "layer = capi.get_layer_by_name(self.ptr, force_bytes(index))"
+   },
+   {
+    "rank": 4,
+    "path": "django/contrib/gis/gdal/driver.py",
+    "line": 58,
+    "function": "Driver.__init__",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "driver = c_void_p(capi.get_driver_by_name(force_bytes(name)))"
+   },
+   {
+    "rank": 5,
+    "path": "django/contrib/gis/gdal/feature.py",
+    "line": 117,
+    "function": "Feature.index",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "i = capi.get_field_index(self.ptr, force_bytes(field_name))"
+   },
+   {
+    "rank": 6,
+    "path": "django/contrib/gis/gdal/layer.py",
+    "line": 234,
+    "function": "Layer.test_capability",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "return bool(capi.test_capability(self.ptr, force_bytes(capability)))"
+   },
+   {
+    "rank": 7,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 158,
+    "function": "SpatialReference.attr_value",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "return capi.get_attr_value(self.ptr, force_bytes(target), index)"
+   },
+   {
+    "rank": 8,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 163,
+    "function": "SpatialReference.auth_name",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "self.ptr, target if target is None else force_bytes(target)"
+   },
+   {
+    "rank": 9,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 169,
+    "function": "SpatialReference.auth_code",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "self.ptr, target if target is None else force_bytes(target)"
+   },
+   {
+    "rank": 10,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 315,
+    "function": "SpatialReference.import_user_input",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "capi.from_user_input(self.ptr, force_bytes(user_input))"
+   },
+   {
+    "rank": 11,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 319,
+    "function": "SpatialReference.import_wkt",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "capi.from_wkt(self.ptr, byref(c_char_p(force_bytes(wkt))))"
+   },
+   {
+    "rank": 12,
+    "path": "django/contrib/gis/gdal/srs.py",
+    "line": 349,
+    "function": "SpatialReference.xml",
+    "kind": "application code",
+    "near": "same folder",
+    "code": "return capi.to_xml(self.ptr, byref(c_char_p()), force_bytes(dialect))"
+   },
+   {
+    "rank": 13,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 405,
+    "function": "Argon2PasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "force_bytes(password),"
+   },
+   {
+    "rank": 14,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 406,
+    "function": "Argon2PasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "force_bytes(salt),"
+   },
+   {
+    "rank": 15,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 508,
+    "function": "BCryptSHA256PasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "password = force_bytes(password)"
+   },
+   {
+    "rank": 16,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 509,
+    "function": "BCryptSHA256PasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "salt = force_bytes(salt)"
+   },
+   {
+    "rank": 17,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 595,
+    "function": "ScryptPasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "password=force_bytes(password),"
+   },
+   {
+    "rank": 18,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 596,
+    "function": "ScryptPasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "salt=force_bytes(salt),"
+   },
+   {
+    "rank": 19,
+    "path": "django/contrib/auth/hashers.py",
+    "line": 665,
+    "function": "MD5PasswordHasher.encode",
+    "kind": "application code",
+    "near": "same package",
+    "code": "hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest()"
+   },
+   {
+    "rank": 20,
+    "path": "django/contrib/gis/gdal/raster/source.py",
+    "line": 102,
+    "function": "GDALRaster.__init__",
+    "kind": "application code",
+    "near": "same package",
+    "code": "self._ptr = capi.open_ds(force_bytes(ds_input), self._write)"
+   },
+   {
+    "rank": 21,
+    "path": "django/contrib/gis/gdal/raster/source.py",
+    "line": 170,
+    "function": "GDALRaster.__init__",
+    "kind": "application code",
+    "near": "same package",
+    "code": "force_bytes(ds_input.get(\"name\", \"\")),"
+   },
+   {
+    "rank": 22,
+    "path": "django/contrib/gis/gdal/raster/source.py",
+    "line": 512,
+    "function": "GDALRaster.clone",
+    "kind": "application code",
+    "near": "same package",
+    "code": "force_bytes(clone_name),"
+   },
+   {
+    "rank": 23,
+    "path": "django/contrib/gis/geos/geometry.py",
+    "line": 129,
+    "function": "GEOSGeometryBase.from_ewkt",
+    "kind": "application code",
+    "near": "same package",
+    "code": "ewkt = force_bytes(ewkt)"
+   },
+   {
+    "rank": 24,
+    "path": "django/contrib/gis/geos/geometry.py",
+    "line": 366,
+    "function": "GEOSGeometryBase.relate_pattern",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return capi.geos_relatepattern(self.ptr, other.ptr, force_bytes(pattern))"
+   },
+   {
+    "rank": 25,
+    "path": "django/contrib/gis/geos/geometry.py",
+    "line": 779,
+    "function": "GEOSGeometry.__init__",
+    "kind": "application code",
+    "near": "same package",
+    "code": "g = self._from_wkt(force_bytes(wkt_m[\"wkt\"]), max_geom_collections)"
+   },
+   {
+    "rank": 26,
+    "path": "django/contrib/gis/geos/geometry.py",
+    "line": 782,
+    "function": "GEOSGeometry.__init__",
+    "kind": "application code",
+    "near": "same package",
+    "code": "g = wkb_r().read(force_bytes(geo_input), max_geom_collections)"
+   },
+   {
+    "rank": 27,
+    "path": "django/contrib/gis/geos/prototypes/io.py",
+    "line": 256,
+    "function": "_WKTReader.read",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return wkt_reader_read(self.ptr, force_bytes(wkt))"
+   },
+   {
+    "rank": 28,
+    "path": "django/core/mail/message.py",
+    "line": 550,
+    "function": "EmailMessage._add_attachment",
+    "kind": "application code",
+    "near": "same package",
+    "code": "force_bytes(content), policy=msg.policy"
+   },
+   {
+    "rank": 29,
+    "path": "django/core/mail/message.py",
+    "line": 557,
+    "function": "EmailMessage._add_attachment",
+    "kind": "application code",
+    "near": "same package",
+    "code": "content = force_bytes(content)"
+   },
+   {
+    "rank": 30,
+    "path": "django/core/signing.py",
+    "line": 120,
+    "function": "_cookie_signer_key",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return b\"django.http.cookies\" + force_bytes(key)"
+   },
+   {
+    "rank": 31,
+    "path": "django/db/backends/oracle/base.py",
+    "line": 457,
+    "function": "OracleParam.__init__",
+    "kind": "application code",
+    "near": "same package",
+    "code": "string_size = len(force_bytes(param, cursor.charset, strings_only))"
+   },
+   {
+    "rank": 32,
+    "path": "django/db/backends/oracle/operations.py",
+    "line": 248,
+    "function": "DatabaseOperations.convert_binaryfield_value",
+    "kind": "application code",
+    "near": "same package",
+    "code": "value = force_bytes(value.read())"
+   },
+   {
+    "rank": 33,
+    "path": "django/utils/crypto.py",
+    "line": 46,
+    "function": "salted_hmac",
+    "kind": "application code",
+    "near": "same package",
+    "code": "key_salt = force_bytes(key_salt)"
+   },
+   {
+    "rank": 34,
+    "path": "django/utils/crypto.py",
+    "line": 47,
+    "function": "salted_hmac",
+    "kind": "application code",
+    "near": "same package",
+    "code": "secret = force_bytes(secret)"
+   },
+   {
+    "rank": 35,
+    "path": "django/utils/crypto.py",
+    "line": 61,
+    "function": "salted_hmac",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return hmac.new(key, msg=force_bytes(value), digestmod=hasher)"
+   },
+   {
+    "rank": 36,
+    "path": "django/utils/crypto.py",
+    "line": 83,
+    "function": "constant_time_compare",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return secrets.compare_digest(force_bytes(val1), force_bytes(val2))"
+   },
+   {
+    "rank": 37,
+    "path": "django/utils/crypto.py",
+    "line": 91,
+    "function": "pbkdf2",
+    "kind": "application code",
+    "near": "same package",
+    "code": "password = force_bytes(password)"
+   },
+   {
+    "rank": 38,
+    "path": "django/utils/crypto.py",
+    "line": 92,
+    "function": "pbkdf2",
+    "kind": "application code",
+    "near": "same package",
+    "code": "salt = force_bytes(salt)"
+   },
+   {
+    "rank": 39,
+    "path": "django/utils/encoding.py",
+    "line": 84,
+    "function": "smart_bytes",
+    "kind": "application code",
+    "near": "same package",
+    "code": "return force_bytes(s, encoding, strings_only, errors)"
+   },
+   {
+    "rank": 40,
+    "path": "django/utils/encoding.py",
+    "line": 167,
+    "function": "uri_to_iri",
+    "kind": "application code",
+    "near": "same package",
+    "code": "uri = force_bytes(uri)"
+   },
+   {
+    "rank": 41,
+    "path": "django/test/client.py",
+    "line": 116,
+    "function": "FakePayload.write",
+    "kind": "test code",
+    "near": "same package",
+    "code": "content = force_bytes(b)"
+   },
+   {
+    "rank": 42,
+    "path": "django/test/client.py",
+    "line": 291,
+    "function": "encode_multipart.to_bytes",
+    "kind": "test code",
+    "near": "same package",
+    "code": "return force_bytes(s, settings.DEFAULT_CHARSET)"
+   },
+   {
+    "rank": 43,
+    "path": "django/test/client.py",
+    "line": 347,
+    "function": "encode_file.to_bytes",
+    "kind": "test code",
+    "near": "same package",
+    "code": "return force_bytes(s, settings.DEFAULT_CHARSET)"
+   },
+   {
+    "rank": 44,
+    "path": "django/test/client.py",
+    "line": 453,
+    "function": "RequestFactory._encode_data",
+    "kind": "test code",
+    "near": "same package",
+    "code": "return force_bytes(data, encoding=charset)"
+   },
+   {
+    "rank": 45,
+    "path": "django/test/client.py",
+    "line": 676,
+    "function": "RequestFactory.generic",
+    "kind": "test code",
+    "near": "same package",
+    "code": "data = force_bytes(data, settings.DEFAULT_CHARSET)"
+   },
+   {
+    "rank": 46,
+    "path": "django/test/client.py",
+    "line": 776,
+    "function": "AsyncRequestFactory.generic",
+    "kind": "test code",
+    "near": "same package",
+    "code": "data = force_bytes(data, settings.DEFAULT_CHARSET)"
+   }
+  ],
+  "guard": {
+   "guard_call": "ExternalCRSBlocker.check",
+   "guard_sinks": [
+    "OGRGeometry._from_json",
+    "force_bytes"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-check-param",
+  "warnings": 0,
+  "seconds": 20.4
+ },
+ {
+  "repo": "django",
+  "sha": "af4319f7217e33ad5db747226765f09b49ec07ba",
+  "date": "2026-10-06",
+  "subject": "Fixed CVE-2026-111211 -- Escaped log messages in BaseGeometryWidget.deserialize().",
+  "py_files": 2,
+  "files": 5,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.9
+ },
+ {
+  "repo": "notebook",
+  "sha": "7b856fb21dd11cf0527092cfdad0c2093bf64697",
+  "date": "2015-03-28",
+  "subject": "Fix for CVE-2014-3566 'POODLE' SSL attack, original commit '22c4922f4796078c5613de9e07e66b",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.8
+ },
+ {
+  "repo": "salt",
+  "sha": "4c667e88fd918d2828e8d23d7eeafadf9a4f72a2",
+  "date": "2026-10-20",
+  "subject": "Quote scp paths in salt-ssh to support paths with spaces (#70085)",
+  "py_files": 5,
+  "files": 8,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "CWE-78",
+  "shape": "add-sanitiser",
+  "fixed_functions": 5,
+  "tried": [
+   [
+    "ps-cwe-78-add-sanitiser-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-78-add-sanitiser-all-sinks-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 10.4
+ },
+ {
+  "repo": "salt",
+  "sha": "4d75202000225cbe7285e74ac0315a69e3cf9d39",
+  "date": "2026-08-24",
+  "subject": "Bump packaged pip to 26.2",
+  "py_files": 1,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 0.8
+ },
+ {
+  "repo": "salt",
+  "sha": "773da6034872cdd46f6f06bd0de6667d657b345b",
+  "date": "2026-07-23",
+  "subject": "Bump packaged pip from 25.2 to 26.1.2, drop urllib3 hand-patch (#69854)",
+  "py_files": 2,
+  "files": 5,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 3,
+  "tried": [
+   [
+    "ps-guard-download_pip_wheel-param",
+    "the rule still flags the fixed code at tools/pkg/build.py:314, tools/pkg/build.py:316, tools/pkg/build.py:353"
+   ],
+   [
+    "ps-guard-download_pip_wheel-param",
+    ""
+   ]
+  ],
+  "findings": [],
+  "guard": {
+   "guard_call": "_download_pip_wheel",
+   "guard_sinks": [
+    "_build_patched_pip_wheel"
+   ],
+   "other_checks": [
+    "_check_pkg_build_files_exist"
+   ],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-download_pip_wheel-param",
+  "warnings": 0,
+  "seconds": 24.0
+ },
+ {
+  "repo": "salt",
+  "sha": "a2d36eeb72fb923a1abbac8ff0250f8021d5e458",
+  "date": "2026-07-23",
+  "subject": "Patch vendored tornado for CVE-2026-49853 (auth/cookie header leak on cross-origin redirec",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-guard-urlsplit-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 3.5
+ },
+ {
+  "repo": "salt",
+  "sha": "a222739b196bbb89c2cb3dc75d138eeb5716619a",
+  "date": "2026-07-22",
+  "subject": "Bump packaged pip from 25.2 to 26.1.2, drop urllib3 hand-patch (#69853)",
+  "py_files": 2,
+  "files": 6,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 3,
+  "tried": [
+   [
+    "ps-guard-download_pip_wheel-param",
+    "the rule still flags the fixed code at tools/pkg/build.py:329, tools/pkg/build.py:331, tools/pkg/build.py:368"
+   ],
+   [
+    "ps-guard-download_pip_wheel-param",
+    ""
+   ]
+  ],
+  "findings": [],
+  "guard": {
+   "guard_call": "_download_pip_wheel",
+   "guard_sinks": [
+    "_build_patched_pip_wheel"
+   ],
+   "other_checks": [
+    "_check_pkg_build_files_exist"
+   ],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-download_pip_wheel-param",
+  "warnings": 0,
+  "seconds": 20.2
+ },
+ {
+  "repo": "salt",
+  "sha": "f237b6f036a823d7129027652b7742e2ec4f1ee6",
+  "date": "2026-07-22",
+  "subject": "Patch vendored tornado for CVE-2026-49855 (gzip decompression bomb) (#69849)",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 3,
+  "tried": [],
+  "seconds": 0.8
+ },
+ {
+  "repo": "salt",
+  "sha": "ea1b29d7689f371188e675500f15939b31a8a534",
+  "date": "2026-07-06",
+  "subject": "Add per-file #jinja2: header to override Jinja environment options (fixes #35398) (#69532)",
+  "py_files": 7,
+  "files": 9,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-parse_jinja_file_opts-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "tests/pytests/unit/utils/jinja/test_jinja_custom_filters.py",
+    "line": 189,
+    "function": "_render",
+    "kind": "test code",
+    "near": "same file",
+    "code": ".from_string(yaml)"
+   },
+   {
+    "rank": 2,
+    "path": "tests/pytests/unit/utils/jinja/test_jinja_custom_filters.py",
+    "line": 199,
+    "function": "_render_with_salt_filters",
+    "kind": "test code",
+    "near": "same file",
+    "code": "return env.from_string(template_src).render()"
+   },
+   {
+    "rank": 3,
+    "path": "tests/pytests/unit/utils/jinja/test_jinja_custom_filters.py",
+    "line": 213,
+    "function": "_render_sandboxed",
+    "kind": "test code",
+    "near": "same file",
+    "code": ".from_string(template_src)"
+   },
+   {
+    "rank": 4,
+    "path": "salt/auth/ldap.py",
+    "line": 76,
+    "function": "_render_template",
+    "kind": "application code",
+    "near": "same package",
+    "code": "template = env.from_string(param)"
+   }
+  ],
+  "guard": {
+   "guard_call": "parse_jinja_file_opts",
+   "guard_sinks": [
+    "jinja_env.from_string"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-parse_jinja_file_opts-param",
+  "warnings": 0,
+  "seconds": 14.7
+ },
+ {
+  "repo": "salt",
+  "sha": "d57c9f0ab56c4bcda5132f9a9deccd98927218e0",
+  "date": "2026-06-19",
+  "subject": "Patch onedir Lib/ssl.py instead of dropping sitecustomize for cpython#104135",
+  "py_files": 4,
+  "files": 5,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 0,
+  "tried": [],
+  "seconds": 2.1
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "f54fe98026253e70fbbcd35a6b52fb67cfff1c03",
+  "date": "2026-02-18",
+  "subject": "safe_join prevents Windows special device names in multi-segment paths",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 2,
+  "tried": [],
+  "seconds": 1.3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "37797aba260022c871718e0908b472727d366d09",
+  "date": "2026-01-04",
+  "subject": "`safe_join` prevents windows special device names with compound extensions",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 2,
+  "tried": [
+   [
+    "ps-guard-partition-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 2.6
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "9bdec46fe4955f085348ffc666b9edafff83aee2",
+  "date": "2025-11-27",
+  "subject": "safe_join prevents windows special device names",
+  "py_files": 3,
+  "files": 4,
+  "verified": false,
+  "tier": "none",
+  "reason": "the rule does not flag the code that the fix changed",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 1,
+  "tried": [
+   [
+    "ps-guard-splitext-param",
+    "the rule does not flag the code that the fix changed"
+   ]
+  ],
+  "seconds": 3.2
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "7f0c0595bfc897f19795c49f17afa8fecfbfa78f",
+  "date": "2022-03-15",
+  "subject": "safe_join keeps directory=\"\" as relative path",
+  "py_files": 2,
+  "files": 3,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 1.3
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "acc999ef7fe2783acfa9ece286b8341b5f567367",
+  "date": "2019-07-15",
+  "subject": "SharedDataMiddleware uses safe_join",
+  "py_files": 2,
+  "files": 3,
+  "verified": true,
+  "tier": "rule-based",
+  "reason": "",
+  "spec": "fix-derived",
+  "shape": "add-guard",
+  "fixed_functions": 6,
+  "tried": [
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-cwe-22-add-sanitiser-all-sinks-param",
+    "the rule does not flag the code that the fix changed"
+   ],
+   [
+    "ps-guard-safe_join-param",
+    ""
+   ]
+  ],
+  "findings": [
+   {
+    "rank": 1,
+    "path": "src/werkzeug/middleware/shared_data.py",
+    "line": 139,
+    "function": "SharedDataMiddleware.get_file_loader",
+    "kind": "application code",
+    "near": "same class",
+    "code": "return lambda x: (os.path.basename(filename), self._opener(filename))"
+   }
+  ],
+  "guard": {
+   "guard_call": "safe_join",
+   "guard_sinks": [
+    "provider.has_resource",
+    "posixpath.basename",
+    "self._opener",
+    "provider.get_resource_filename",
+    "provider.get_resource_string"
+   ],
+   "other_checks": [],
+   "trusted_params": []
+  },
+  "rule_id": "ps-guard-safe_join-param",
+  "warnings": 0,
+  "seconds": 16.0
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "4ce18dfeaa33749bf0568ee57cde0b311ddbc74a",
+  "date": "2017-06-13",
+  "subject": "Typo fix for a `safe_join` docstring",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.7
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "2497866d7eafa64ca5eb4fb3d1747c05036bf318",
+  "date": "2017-05-16",
+  "subject": "Port of pallets/flask#2284 (safe_join bug)",
+  "py_files": 1,
+  "files": 2,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.4
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "d95e6c6438f27eabd3a5ac32c4f28aac77185659",
+  "date": "2016-07-22",
+  "subject": "Update documentation for secure_filename",
+  "py_files": 1,
+  "files": 1,
+  "verified": false,
+  "tier": "none",
+  "reason": "the fix does not match any known fix shape",
+  "spec": null,
+  "shape": null,
+  "fixed_functions": 1,
+  "tried": [],
+  "seconds": 0.6
+ }
+]

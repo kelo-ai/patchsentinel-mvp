@@ -4,7 +4,7 @@ Checks whether a Python security fix is complete. It reads a fix commit, builds 
 rule from it, accepts the rule only if the fix itself proves it right, then searches the
 repository and other branches for places the fix missed.
 
-**Status (16 Nov 2026):** the pipeline is complete and tested from the fix commit through
+**Status (30 Nov 2026):** dashboard (UI1 to UI4, UI6 to UI8) and a 37-case ground-truth suite added; see below. Earlier status (16 Nov 2026): the pipeline is complete and tested from the fix commit through
 the Semgrep stage. It uses no LLM and no ML. On 33 real fixes from public projects it
 verified a rule for 7 (2 before the fix-derived rules were improved). All 7 are "review"
 confidence and their findings have not been checked by hand. See `evaluation/RESULTS.md` before relying on it.
@@ -69,10 +69,33 @@ Semgrep must be on PATH. If it does not install on Windows, run the tool under W
 ## Use
 
 ```bash
-python -m patchsentinel.cli <repo> <fix-commit> --branches release/1.x --no-llm   # writes reports/<repo>_<commit>_<time>/
+python -m patchsentinel.cli <repo> <fix-commit> --mode static --branches 'release/*'   # writes reports/<repo>_<commit>_<time>/
 python -m patchsentinel.cli <repo> <fix-commit> --rule my_rule.yml     # verify your own rule
-streamlit run app.py                                                    # dashboard (not yet run end to end)
+python -m patchsentinel.cli https://github.com/<owner>/<repo>/commit/<sha> --mode static
+streamlit run app.py                                                    # dashboard
 ```
+
+Command line (UI1): prints one line per stage (1/5 to 5/5), the verdict, the findings and the report folder.
+Exit code: `0` complete, unverified or out of scope; `1` fix incomplete (so CI can fail; add `--fail-on-review` to
+fail on "review needed" too); `2` the tool could not run. `--mode static|local|api` picks where a detector may be built.
+
+### Dashboard (UI2, UI3, UI4, UI6, UI7, UI8)
+
+`streamlit run app.py` opens five pages: **Audit a new fix**, **Reports** (verdict first, findings table,
+click a row for the code, evidence and the fix's own diff, mark false positives), **Backport matrix**,
+**Rule bank** (with audited fixes per weakness class) and **Settings and privacy** (mode, attempts, audit log).
+It reads the report folders; there is no database. Not built yet, and shown as such on the page: bypass probing (UI5),
+posting to GitHub (UI9 comment is shown as a preview only), sandboxed tests, token and minute budgets, Report privately.
+
+## Tests and proof
+
+```bash
+python -m pytest tests -q                        # unit, user-story and dashboard tests (need Semgrep: Linux, macOS or WSL)
+python evaluation/ground_truth/run.py            # 37 labelled repositories: scores the tool against known answers
+python evaluation/ground_truth/run.py --materialise ~/gt   # also keep the repos on disk (GUIDE.md lists them) to open in the dashboard
+```
+
+See `evaluation/ground_truth/README.md` for what these numbers do and do not show.
 
 Each run writes a new folder `reports/<repo>_<commit>_<date-time>/` with `report.json`, `report.md`,
 `rule.yml` and `findings.csv`. Earlier reports are never overwritten. Use `--out DIR` to change `reports`.

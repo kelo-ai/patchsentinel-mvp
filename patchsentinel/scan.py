@@ -66,8 +66,21 @@ def _is_guard_itself(hit: dict, spec: dict) -> bool:
 def scan_ref(repo: str, ref: str, rule_yaml: str) -> tuple[list[dict], list[str]]:
     """Run the rule over the whole repository as it was at `ref`."""
     with tempfile.TemporaryDirectory() as tmp:
-        res = rulegen.run_semgrep(rule_yaml, gitutil.snapshot(repo, ref, Path(tmp)))
+        root = gitutil.snapshot(repo, ref, Path(tmp))
+        res = rulegen.run_semgrep(rule_yaml, root)
+        for h in res["hits"]:
+            h["context"] = _context(Path(root), h["path"], h["line"])
     return res["hits"], res["warnings"] + res["rule_errors"]
+
+
+def _context(root: Path, path: str, line: int, radius: int = 4) -> list[dict]:
+    """The lines around a finding, so a report can show the code without the repository."""
+    try:
+        lines = (root / path).read_text(errors="replace").splitlines()
+    except OSError:
+        return []
+    lo, hi = max(1, line - radius), min(len(lines), line + radius)
+    return [{"line": n, "text": lines[n - 1]} for n in range(lo, hi + 1)]
 
 
 def _has_commit(repo: str, sha: str, branch_sha: str) -> bool:
@@ -98,10 +111,23 @@ def _out_of_scope(reason: str) -> bool:
     return reason.startswith("the commit changes no Python file") or reason.startswith("could not parse")
 
 
+STAGES = ["Read the fix commit", "Build and verify a detector", "Search for missed sites",
+          "Check other branches", "Write the report"]
+
+
 def audit(repo: str, commit: str, branches: list[str] | None = None,
-          rule_yaml: str | None = None, use_llm: bool = True) -> dict:
-    syn = rulegen.synthesize(repo, commit, rule_yaml=rule_yaml, use_llm=use_llm)
+          rule_yaml: str | None = None, use_llm: bool = True, progress=None,
+          check_sites: bool = True, check_branches: bool = True, max_llm_tries: int = 3) -> dict:
+    """progress(stage_number, stage_name) is called as each of the five stages starts (UI1, UI2)."""
+    def step(n: int) -> None:
+        if progress:
+            progress(n, STAGES[n - 1])
+
+    step(1)
+    step(2)
+    syn = rulegen.synthesize(repo, commit, rule_yaml=rule_yaml, use_llm=use_llm, max_llm_tries=max_llm_tries)
     sha, findings, warnings = syn["commit"], [], []
+    branch_status = []
     before_files, after_files = _before_after(repo, sha, syn["files"])
     changed = _changed_functions(before_files, after_files, syn["fixed_functions"])
 
@@ -112,25 +138,38 @@ def audit(repo: str, commit: str, branches: list[str] | None = None,
                          confidence=syn["confidence"])
                     for h in hits if not _is_guard_itself(h, syn["spec"])]
 
-        hits, warn = scan_ref(repo, sha, syn["rule_yaml"])
-        warnings += warn
-        for h in keep(hits):
-            findings.append({"type": "Missed site", "ref": sha[:7], **h})
+        step(3)
+        if check_sites:
+            hits, warn = scan_ref(repo, sha, syn["rule_yaml"])
+            warnings += warn
+            for h in keep(hits):
+                findings.append({"type": "Missed site", "ref": sha[:7], **h})
 
         # 2. Other branches: the pattern survives where the fix never landed
-        for br in dict.fromkeys(gitutil.expand_branches(repo, branches or [])):
+        step(4)
+        for br in (dict.fromkeys(gitutil.expand_branches(repo, branches or [])) if check_branches else []):
             try:
                 br_sha = gitutil.resolve(repo, br)
             except gitutil.GitError:
                 warnings.append(f"branch '{br}' was not found and was skipped")
+                branch_status.append({"branch": br, "status": "Unverified", "note": "branch not found"})
                 continue
             if br_sha == sha:
+                branch_status.append({"branch": br, "status": "Fixed", "note": "same commit as the fix"})
                 continue                            # same commit as the fix: already scanned
             hits, warn = scan_ref(repo, br_sha, syn["rule_yaml"])
             warnings += [f"{br}: {w}" for w in warn]
             has_fix = _has_commit(repo, sha, br_sha)
-            for h in keep(hits):
+            kept = keep(hits)
+            for h in kept:
                 findings.append({"type": "Other branch", "ref": br, "branch_has_fix": has_fix, **h})
+            if kept:
+                status, note = "Missing", f"{len(kept)} unguarded site(s)" + (" (fix commit is present)" if has_fix else "")
+            elif has_fix:
+                status, note = "Fixed", "fix commit is present, no site matches"
+            else:
+                status, note = "Not present", "the vulnerable pattern is not on this branch"
+            branch_status.append({"branch": br, "status": status, "note": note})
 
         findings.sort(key=rank_key)
         for i, f in enumerate(findings, 1):
@@ -155,7 +194,12 @@ def audit(repo: str, commit: str, branches: list[str] | None = None,
         verdict = "Fix incomplete"
     else:
         verdict = "No remaining sites found"
+    if not syn["verified"]:                     # no detector, so no branch can be judged
+        branch_status = [{"branch": b, "status": "Unverified", "note": "no verified detector"}
+                         for b in dict.fromkeys(gitutil.expand_branches(repo, branches or []))] if check_branches else []
+    step(5)
     return {"verdict": verdict, **syn, "findings": findings, "suggestions": suggestions,
+            "branch_status": branch_status,
             "changed_functions": changed,
             "patched_sites": [{"path": c["path"], "function": c["function"], "status": "Already patched"}
                               for c in changed] if syn["verified"] else [], "warnings": list(dict.fromkeys(warnings))}

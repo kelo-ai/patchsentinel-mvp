@@ -64,8 +64,14 @@ def _html(rep: dict, repo: str) -> str:
             f"<table border=1 cellpadding=4><tr><th>#<th>Type<th>Location<th>Function<th>Near fix<th>Kind<th>Code</tr>{rows}</table>")
 
 
-def write_report(rep: dict, repo: str, base: str = "reports", now: float | None = None) -> Path:
-    """Create a new folder for this analysis and return its path. Never overwrites an earlier one."""
+def write_report(rep: dict, repo: str, base: str = "reports", now: float | None = None,
+                 meta: dict | None = None) -> Path:
+    """Create a new folder for this analysis and return its path. Never overwrites an earlier one.
+
+    `meta` (detector mode, the branches asked for) is stored so the dashboard can show how the audit was run.
+    """
+    rep["meta"] = {"repo": Path(repo).resolve().name,
+                   "created": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)), **(meta or {})}
     root = Path(base) / folder_name(repo, rep["commit"], now)
     n = 1
     while root.exists():                       # two runs in the same second

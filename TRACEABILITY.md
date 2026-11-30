@@ -42,3 +42,19 @@ Count of the 34 stories: 14 Pass, 6 Partial, 14 Not built.
 ## Deviation to decide with the supervisor
 
 E8-US1 allows four verdicts. The tool has a fifth, "Possible missed sites: review needed", for rules built from the project's own check. Two hand-checked cases (see `evaluation/RESULTS.md`) showed such findings are candidates and not confirmed. Either add that verdict to Chapter 3, or report these as "Fix incomplete" with a low confidence, which would overstate the evidence.
+
+## User interfaces (Chapter 3, section 3.4), 30 Nov 2026
+
+Tests: `tests/test_dashboard.py` (logic of each page, and each page rendering).
+
+| UI | Status | What is there, and what is not |
+| --- | --- | --- |
+| UI1 Command line | Pass | five progress stages, verdict, findings, report folder; exit 1 when the fix is incomplete, 2 when the tool cannot run. `--mode`, `--branches`, `--output`. No `--pr` or `--sarif` option: SARIF is always written to the report folder |
+| UI2 Audit a new fix | Partial | GitHub commit URL or local repository, validation beside each field, branch patterns, check boxes, three detector modes, progress. No Cancel button (a running audit cannot be stopped), no Forks list, Bypass probing is shown as not built |
+| UI3 Completeness report | Partial | verdict first with text and symbol, four counters, sortable findings table, detector checks, fix specification, rule download, export of five formats. No Open pull request. The "bypasses" counter is replaced by unverified similar functions |
+| UI4 Finding detail | Partial | highlighted code, evidence, the fix's own diff as a reference change, mark and undo false positive. Evidence is built from the audit record, not from a Triage agent. The suggested fix is the fix's own diff, not text written by a Reporter agent. Report privately is not built |
+| UI5 Bypass probing | Not built | needs the Bypass agent and sandbox |
+| UI6 Backport matrix | Partial | Fixed, Missing, Not present, Unverified for every audited fix and branch. Cells do not open the finding; use the selector under the table |
+| UI7 Rule bank | Partial | verified rules with weakness, origin and status, counters, bar chart of audited fixes per weakness class. The chart counts audits here, not how often the same flaw returned in a project |
+| UI8 Settings and privacy | Partial | mode, maximum rule attempts, files, latest model calls. Redaction is always on (shown, not a switch). Sandbox, pull-request commenting, token and minute budgets are not built |
+| UI9 Pull-request review | Not built | the comment text is generated and shown as a preview; nothing is posted to GitHub and there is no check status |
